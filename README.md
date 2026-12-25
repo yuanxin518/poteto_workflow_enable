@@ -9,13 +9,13 @@
 | 指标 | 快照值 |
 | --- | --- |
 | 结论 | **❌ FAIL** |
-| 规则 | 21 条，其中 0 条已有完整可执行强制链 |
-| 检查 | 0/0 通过（元检查与负例测试也计入） |
-| 已记录迭代 | 0 轮 |
+| 规则 | 21 条，其中 7 条已有完整可执行强制链 |
+| 检查 | 4/6 通过（元检查与负例测试也计入） |
+| 已记录迭代 | 1 轮，最新：iter-01 立宪：写清验收，却还没有任何强制力 |
 | 已编码教训 | 0 条失败类 |
 | 常驻 Agent 文本 | 4394 / 4096 字节（AGENTS.md） |
 | 手写规范文章 | 12732 / 20480 字节，单篇最大 2424 / 4096 字节 |
-| 证据快照 | 2026-12-25T06:57:33.887Z · 源摘要 `6537b61d2659fb2f…` |
+| 证据快照 | 2026-12-25T06:58:26.968Z · 源摘要 `60a14dc521c49269…` |
 
 ## 唯一验证入口
 
@@ -78,11 +78,20 @@ npm run render                    # 只从当前证据重新生成三份文档
 
 | 检查 | 状态 | 观察 |
 | --- | --- | --- |
+| [check-contract](./checks/check-contract.check.mjs) | ✅ | 6 个检查模块均符合契约 |
+| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（60a14dc521c4…，6 个检查，结果 fail） |
+| [file-contract](./checks/file-contract.check.mjs) | ✅ | 6 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
+| [links-resolve](./checks/links-resolve.check.mjs) | ❌ | 14 个断链：README.md: 相对链接不存在（./checks/negative-tests.check.mjs）；README.md: 相对链接不存在（./checks/iteration-contract.check.mjs）；README.md: 相对链接不存在（./checks/schema-discipline.check.mjs）；README.md: 相对链接不存在（./checks/agents-table-current.check.mjs）；README.md: 相对链接不存在（./checks/lessons-policy.check.mjs）；README.md: 相对链接不存在（./checks/exceptions-policy.check.mjs） |
+| [rule-enforcement-map](./checks/rule-enforcement-map.check.mjs) | ❌ | 21 条规则 / 6 个可加载检查；缺口：R1.3 → negative-tests: 检查不存在或不可加载；R1.4 → iteration-contract: 检查不存在或不可加载；R2.2 → schema-discipline: 检查不存在或不可加载；R2.3 → agents-table-current: 检查不存在或不可加载；R2.4 → lessons-policy: 检查不存在或不可加载；R2.5 → exceptions-policy: 检查不存在或不可加载；R3.1 → iteration-contract: 检查不存在或不可加载；R3.2 → generated-current: 检查不存在或不可加载；R3.3 → provenance: 检查不存在或不可加载；R4.1 → always-on-budget: 检查不存在或不可加载；R4.2 → prose-scope: 检查不存在或不可加载；R6.1 → garden-scope: 检查不存在或不可加载；R6.2 → iteration-contract: 检查不存在或不可加载；R6.3 → iteration-contract: 检查不存在或不可加载 |
+| [verify-command](./checks/verify-command.check.mjs) | ✅ | 本地与 CI 共用 npm run verify → node scripts/verify.mjs |
 
 ## 迭代时间线
 
 | 迭代 | 日期 | 标题 | 结果 | 检查 | 规则覆盖 |
 | --- | --- | --- | --- | --- | --- |
+| [iter-01](./evidence/iterations/01-bootstrap-constitution.json) | 2026-12-25 | 立宪：写清验收，却还没有任何强制力 | ❌ FAIL | 0/0 | 0/21 |
+
+完整过程见 [ITERATIONS.md](./ITERATIONS.md) 与 `evidence/iterations/`。
 
 ## 文件约定：名字就是契约
 

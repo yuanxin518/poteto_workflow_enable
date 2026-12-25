@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "02",
+  "seq": 2,
+  "slug": "first-enforcers",
+  "title": "先让六条检查真的会执行",
+  "date": "2026-12-25",
+  "intent": {
+    "restatement": "文章和规则已经写好，但没有任何强制力。本轮把其中最基础的六项从声明变成可执行检查：单一入口、规则映射、证据新鲜、链接、命名、模块契约。",
+    "goal": "交付 6 个符合契约的检查，让验证引擎自动发现并运行它们；接受仍然失败，但失败必须有准确诊断。",
+    "acceptance": [
+      "checks/ 下出现 verify-command、rule-enforcement-map、evidence-fresh、links-resolve、file-contract、check-contract 六个 *.check.mjs。",
+      "npm run verify 能加载它们并逐项给出 PASS/FAIL 与原因，退出码非零。",
+      "证据快照记录检查数、通过数与规则覆盖数，生成文档随之刷新。"
+    ],
+    "nonGoals": [
+      "本轮不实现剩余 11 个检查。",
+      "本轮不写负例测试（negative-tests 检查尚不存在）。",
+      "本轮不追求全绿。"
+    ]
+  },
+  "changes": [
+    "新增 6 个检查：verify-command、rule-enforcement-map、evidence-fresh、links-resolve、file-contract、check-contract。",
+    "运行 npm run verify -- --write-evidence：自动发现 6 个检查，暴露两类真实缺口。"
+  ],
+  "proof": [
+    {
+      "command": "npm run verify -- --write-evidence",
+      "result": "FAIL · checks 4/6 · rules covered 7/21；PASS 6 个中的 4 个，FAIL: rule-enforcement-map（缺少 11 个检查）、links-resolve（README 中 14 个断链）",
+      "evidence": "evidence/state.json @ 2026-12-25T06:58:26.968Z"
+    }
+  ],
+  "outcome": {
+    "result": "fail",
+    "checksTotal": 6,
+    "checksPassed": 4,
+    "checksFailed": 2,
+    "rulesTotal": 21,
+    "rulesCovered": 7
+  },
+  "next": "补齐其余 11 个检查与负例测试；让规则映射与生成文档的断链消失。"
+}

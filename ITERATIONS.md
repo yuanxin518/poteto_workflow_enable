@@ -4,4 +4,32 @@
 
 > 每轮迭代先重述意图，再留下改动与可重跑证据；最新一轮的 outcome 必须与 `evidence/state.json` 一致。
 
-（还没有迭代记录）
+## iter-01 · 立宪：写清验收，却还没有任何强制力
+
+- 日期：2026-12-25 · 结果：❌ FAIL · 检查 0/0 通过 · 规则覆盖 0/21 · [evidence/iterations/01-bootstrap-constitution.json](evidence/iterations/01-bootstrap-constitution.json)
+
+**重述**：用户要一个会按自己文章要求改造自己的仓库。第一步不是假装已经达标，而是先写清“达标”长什么样：六篇短文章定义验收标准，rules.json 把标准变成 21 条机器可读规则，并搭好证据引擎的骨架。
+
+**目标**：建立规范文章、规则源与验证引擎骨架，诚实记录当前强制力为零的基线状态。
+
+**验收标准**：
+- articles/ 有六篇手写规范文章，每篇 ≤ 4096 字节且含 https 一手来源链接。
+- rules/rules.json 含 21 条规则，每条有归属文章、分层与至少一个预期 enforcedBy。
+- npm run verify 可执行并输出证据；在没有检查时结论必须是 FAIL，而不是假通过。
+
+**非目标**：
+- 本轮不实现检查模块（checks/ 为空）。
+- 本轮不添加负例测试。
+- 本轮不实现从失败学习与例外审计。
+
+**改动**：
+- 新建六篇规范文章（articles/01…06），定义 R1.1–R6.3 共 21 条要求。
+- 写入 rules/rules.json（唯一规则源）、package.json、CI 工作流、exceptions.json 空表。
+- 实现 lib/context.mjs、lib/schema.mjs、scripts/verify.mjs、scripts/render.mjs 骨架：自动发现 checks/、生成证据快照与三份生成文档。
+- 以 --write-evidence 记录基线：21 条规则，0 个检查，AGENTS.md 临时详细版 4394 字节。
+
+**证明**：
+- `npm run verify` → 退出码 1：缺少 evidence/state.json，拒绝假通过（首次运行输出：缺少 evidence/state.json。先运行: npm run verify -- --write-evidence）
+- `npm run verify -- --write-evidence` → RESULT: FAIL · checks 0/0 · rules covered 0/21 · AGENTS 4394 bytes（evidence/state.json @ 2026-12-25T06:57:33.887Z）
+
+**下一步**：把“规则 → 强制手段”从声明变成可执行检查：先交付验证入口、映射、证据、链接、命名与模块契约六项检查。

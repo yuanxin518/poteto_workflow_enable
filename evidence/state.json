@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/verify.mjs",
-  "generatedAt": "2026-12-25T06:57:33.887Z",
+  "generatedAt": "2026-12-25T06:58:26.968Z",
   "result": "fail",
-  "sourceDigest": "6537b61d2659fb2f77d2555f0c85b9806696f55a59ad9894870b78168aaa9f83",
+  "sourceDigest": "60a14dc521c4926912d184b435816111a041cf740ac19ca8a619f25f58c7c80e",
   "counts": {
     "rules": 21,
-    "rulesCovered": 0,
-    "checks": 0,
-    "passed": 0,
-    "failed": 0,
+    "rulesCovered": 7,
+    "checks": 6,
+    "passed": 4,
+    "failed": 2,
     "articles": 6,
-    "iterations": 0,
+    "iterations": 1,
     "lessons": 0
   },
   "bytes": {
@@ -19,5 +19,36 @@
     "articlesTotal": 12732,
     "articlesMax": 2424
   },
-  "checks": []
+  "checks": [
+    {
+      "id": "check-contract",
+      "ok": true,
+      "detail": "6 个检查模块均符合契约"
+    },
+    {
+      "id": "evidence-fresh",
+      "ok": true,
+      "detail": "证据与源一致（60a14dc521c4…，6 个检查，结果 fail）"
+    },
+    {
+      "id": "file-contract",
+      "ok": true,
+      "detail": "6 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过"
+    },
+    {
+      "id": "links-resolve",
+      "ok": false,
+      "detail": "14 个断链：README.md: 相对链接不存在（./checks/negative-tests.check.mjs）；README.md: 相对链接不存在（./checks/iteration-contract.check.mjs）；README.md: 相对链接不存在（./checks/schema-discipline.check.mjs）；README.md: 相对链接不存在（./checks/agents-table-current.check.mjs）；README.md: 相对链接不存在（./checks/lessons-policy.check.mjs）；README.md: 相对链接不存在（./checks/exceptions-policy.check.mjs）"
+    },
+    {
+      "id": "rule-enforcement-map",
+      "ok": false,
+      "detail": "21 条规则 / 6 个可加载检查；缺口：R1.3 → negative-tests: 检查不存在或不可加载；R1.4 → iteration-contract: 检查不存在或不可加载；R2.2 → schema-discipline: 检查不存在或不可加载；R2.3 → agents-table-current: 检查不存在或不可加载；R2.4 → lessons-policy: 检查不存在或不可加载；R2.5 → exceptions-policy: 检查不存在或不可加载；R3.1 → iteration-contract: 检查不存在或不可加载；R3.2 → generated-current: 检查不存在或不可加载；R3.3 → provenance: 检查不存在或不可加载；R4.1 → always-on-budget: 检查不存在或不可加载；R4.2 → prose-scope: 检查不存在或不可加载；R6.1 → garden-scope: 检查不存在或不可加载；R6.2 → iteration-contract: 检查不存在或不可加载；R6.3 → iteration-contract: 检查不存在或不可加载"
+    },
+    {
+      "id": "verify-command",
+      "ok": true,
+      "detail": "本地与 CI 共用 npm run verify → node scripts/verify.mjs"
+    }
+  ]
 }

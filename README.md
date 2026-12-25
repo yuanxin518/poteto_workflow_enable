@@ -9,13 +9,13 @@
 | 指标 | 快照值 |
 | --- | --- |
 | 结论 | **❌ FAIL** |
-| 规则 | 21 条，其中 7 条已有完整可执行强制链 |
-| 检查 | 4/6 通过（元检查与负例测试也计入） |
-| 已记录迭代 | 1 轮，最新：iter-01 立宪：写清验收，却还没有任何强制力 |
-| 已编码教训 | 0 条失败类 |
+| 规则 | 21 条，其中 21 条已有完整可执行强制链 |
+| 检查 | 14/17 通过（元检查与负例测试也计入） |
+| 已记录迭代 | 2 轮，最新：iter-02 先让六条检查真的会执行 |
+| 已编码教训 | 6 条失败类 |
 | 常驻 Agent 文本 | 4394 / 4096 字节（AGENTS.md） |
 | 手写规范文章 | 12732 / 20480 字节，单篇最大 2424 / 4096 字节 |
-| 证据快照 | 2026-12-25T06:58:26.968Z · 源摘要 `60a14dc521c49269…` |
+| 证据快照 | 2026-12-25T06:59:59.622Z · 源摘要 `ff88b7d20b8341e2…` |
 
 ## 唯一验证入口
 
@@ -78,11 +78,22 @@ npm run render                    # 只从当前证据重新生成三份文档
 
 | 检查 | 状态 | 观察 |
 | --- | --- | --- |
-| [check-contract](./checks/check-contract.check.mjs) | ✅ | 6 个检查模块均符合契约 |
-| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（60a14dc521c4…，6 个检查，结果 fail） |
-| [file-contract](./checks/file-contract.check.mjs) | ✅ | 6 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
-| [links-resolve](./checks/links-resolve.check.mjs) | ❌ | 14 个断链：README.md: 相对链接不存在（./checks/negative-tests.check.mjs）；README.md: 相对链接不存在（./checks/iteration-contract.check.mjs）；README.md: 相对链接不存在（./checks/schema-discipline.check.mjs）；README.md: 相对链接不存在（./checks/agents-table-current.check.mjs）；README.md: 相对链接不存在（./checks/lessons-policy.check.mjs）；README.md: 相对链接不存在（./checks/exceptions-policy.check.mjs） |
-| [rule-enforcement-map](./checks/rule-enforcement-map.check.mjs) | ❌ | 21 条规则 / 6 个可加载检查；缺口：R1.3 → negative-tests: 检查不存在或不可加载；R1.4 → iteration-contract: 检查不存在或不可加载；R2.2 → schema-discipline: 检查不存在或不可加载；R2.3 → agents-table-current: 检查不存在或不可加载；R2.4 → lessons-policy: 检查不存在或不可加载；R2.5 → exceptions-policy: 检查不存在或不可加载；R3.1 → iteration-contract: 检查不存在或不可加载；R3.2 → generated-current: 检查不存在或不可加载；R3.3 → provenance: 检查不存在或不可加载；R4.1 → always-on-budget: 检查不存在或不可加载；R4.2 → prose-scope: 检查不存在或不可加载；R6.1 → garden-scope: 检查不存在或不可加载；R6.2 → iteration-contract: 检查不存在或不可加载；R6.3 → iteration-contract: 检查不存在或不可加载 |
+| [agents-table-current](./checks/agents-table-current.check.mjs) | ✅ | 21 条规则的标题与执行者均与 rules.json 一致，且等于生成结果 |
+| [always-on-budget](./checks/always-on-budget.check.mjs) | ❌ | AGENTS.md 4394 / 4096 字节（超预算 298 字节；详细要求留在 rules.json） |
+| [check-contract](./checks/check-contract.check.mjs) | ✅ | 17 个检查模块均符合契约 |
+| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（ff88b7d20b83…，17 个检查，结果 fail） |
+| [exceptions-policy](./checks/exceptions-policy.check.mjs) | ✅ | 没有例外（空表）；零例外也被结构校验 |
+| [file-contract](./checks/file-contract.check.mjs) | ✅ | 17 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
+| [garden-scope](./checks/garden-scope.check.mjs) | ✅ | 无临时/备份/空文件；手写代码与日志无死标记（规则定义者自身除外） |
+| [generated-current](./checks/generated-current.check.mjs) | ✅ | 3 份生成文档与源数据逐字节一致（AGENTS.md, README.md, ITERATIONS.md） |
+| [iteration-contract](./checks/iteration-contract.check.mjs) | ❌ | 最新迭代 iter-02 的 outcome.checksTotal=6 与 evidence/state.json 的 17 不一致；最新迭代 iter-02 的 outcome.checksPassed=4 与 evidence/state.json 的 14 不一致；最新迭代 iter-02 的 outcome.checksFailed=2 与 evidence/state.json 的 3 不一致；最新迭代 iter-02 的 outcome.rulesCovered=7 与 evidence/state.json 的 21 不一致 |
+| [lessons-policy](./checks/lessons-policy.check.mjs) | ✅ | 6 条失败类；5 条重复类全部编码为检查（5/5） |
+| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 73 个文档链接全部可解析 |
+| [negative-tests](./checks/negative-tests.check.mjs) | ❌ | 缺少 tests/checks.test.mjs，尚无任何负例证明 |
+| [prose-scope](./checks/prose-scope.check.mjs) | ✅ | 6 篇手写规范文章共 12732/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头 |
+| [provenance](./checks/provenance.check.mjs) | ✅ | 21 条规则均可追溯到 6 篇文章；每篇都有 https 一手来源 |
+| [rule-enforcement-map](./checks/rule-enforcement-map.check.mjs) | ✅ | 21 条规则 ↔ 17 个检查，双向映射完整 |
+| [schema-discipline](./checks/schema-discipline.check.mjs) | ✅ | rules / iterations / lessons / exceptions 均在边界通过校验 |
 | [verify-command](./checks/verify-command.check.mjs) | ✅ | 本地与 CI 共用 npm run verify → node scripts/verify.mjs |
 
 ## 迭代时间线
@@ -90,6 +101,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | 迭代 | 日期 | 标题 | 结果 | 检查 | 规则覆盖 |
 | --- | --- | --- | --- | --- | --- |
 | [iter-01](./evidence/iterations/01-bootstrap-constitution.json) | 2026-12-25 | 立宪：写清验收，却还没有任何强制力 | ❌ FAIL | 0/0 | 0/21 |
+| [iter-02](./evidence/iterations/02-first-enforcers.json) | 2026-12-25 | 先让六条检查真的会执行 | ❌ FAIL | 4/6 | 7/21 |
 
 完整过程见 [ITERATIONS.md](./ITERATIONS.md) 与 `evidence/iterations/`。
 

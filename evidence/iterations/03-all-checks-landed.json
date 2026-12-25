@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "03",
+  "seq": 3,
+  "slug": "all-checks-landed",
+  "title": "十七个检查全部落地，三个红灯诚实亮着",
+  "date": "2026-12-25",
+  "intent": {
+    "restatement": "上轮 21 条规则只有 7 条有完整强制链。本轮补齐剩余 11 个检查，使规则→检查映射真正闭合；同时开始把反复出现的坏味道写入教训台账。",
+    "goal": "交付全部 17 个检查，让规则覆盖达到 21/21，并如实暴露仍未解决的问题：常驻文本超预算、无负例测试、迭代快照尚未对齐。",
+    "acceptance": [
+      "checks/ 共 17 个 *.check.mjs，rule-enforcement-map 与 check-contract 通过。",
+      "新增 schema-discipline、provenance、prose-scope、garden-scope、lessons-policy、exceptions-policy、agents-table-current、generated-current、always-on-budget、iteration-contract、negative-tests。",
+      "lessons.jsonl 记录 6 个真实失败类，出现两次以上的类都指向存在的检查。"
+    ],
+    "nonGoals": [
+      "本轮不写 tests/checks.test.mjs（negatives 仍应失败）。",
+      "本轮不压缩 AGENTS.md（先让预算检查亮红灯，下轮再改生成器）。",
+      "本轮不掩盖 iteration-contract 的不一致。"
+    ]
+  },
+  "changes": [
+    "新增 11 个检查：schema-discipline、always-on-budget、prose-scope、provenance、generated-current、agents-table-current、iteration-contract、lessons-policy、exceptions-policy、garden-scope、negative-tests。",
+    "新增 lessons.jsonl：6 个失败类，其中 5 个重复类已绑定 enforcedBy。",
+    "运行快照：17 个检查中 14 个 PASS。"
+  ],
+  "proof": [
+    {
+      "command": "npm run verify -- --write-evidence",
+      "result": "FAIL · checks 14/17 · rules covered 21/21；FAIL: always-on-budget（AGENTS 4394/4096）、iteration-contract（旧快照）、negative-tests（缺 tests/checks.test.mjs）",
+      "evidence": "evidence/state.json @ 2026-12-25T06:59:59.622Z"
+    }
+  ],
+  "outcome": {
+    "result": "fail",
+    "checksTotal": 17,
+    "checksPassed": 14,
+    "checksFailed": 3,
+    "rulesTotal": 21,
+    "rulesCovered": 21
+  },
+  "next": "写负例测试并证明 16 个非元检查都能在真实坏样本上失败；对齐迭代记录；再按 /no-prose 把 AGENTS.md 的要求正文移回 rules.json，压到预算内。"
+}

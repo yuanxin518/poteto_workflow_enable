@@ -33,3 +33,30 @@
 - `npm run verify -- --write-evidence` → RESULT: FAIL · checks 0/0 · rules covered 0/21 · AGENTS 4394 bytes（evidence/state.json @ 2026-12-25T06:57:33.887Z）
 
 **下一步**：把“规则 → 强制手段”从声明变成可执行检查：先交付验证入口、映射、证据、链接、命名与模块契约六项检查。
+
+## iter-02 · 先让六条检查真的会执行
+
+- 日期：2026-12-25 · 结果：❌ FAIL · 检查 4/6 通过 · 规则覆盖 7/21 · [evidence/iterations/02-first-enforcers.json](evidence/iterations/02-first-enforcers.json)
+
+**重述**：文章和规则已经写好，但没有任何强制力。本轮把其中最基础的六项从声明变成可执行检查：单一入口、规则映射、证据新鲜、链接、命名、模块契约。
+
+**目标**：交付 6 个符合契约的检查，让验证引擎自动发现并运行它们；接受仍然失败，但失败必须有准确诊断。
+
+**验收标准**：
+- checks/ 下出现 verify-command、rule-enforcement-map、evidence-fresh、links-resolve、file-contract、check-contract 六个 *.check.mjs。
+- npm run verify 能加载它们并逐项给出 PASS/FAIL 与原因，退出码非零。
+- 证据快照记录检查数、通过数与规则覆盖数，生成文档随之刷新。
+
+**非目标**：
+- 本轮不实现剩余 11 个检查。
+- 本轮不写负例测试（negative-tests 检查尚不存在）。
+- 本轮不追求全绿。
+
+**改动**：
+- 新增 6 个检查：verify-command、rule-enforcement-map、evidence-fresh、links-resolve、file-contract、check-contract。
+- 运行 npm run verify -- --write-evidence：自动发现 6 个检查，暴露两类真实缺口。
+
+**证明**：
+- `npm run verify -- --write-evidence` → FAIL · checks 4/6 · rules covered 7/21；PASS 6 个中的 4 个，FAIL: rule-enforcement-map（缺少 11 个检查）、links-resolve（README 中 14 个断链）（evidence/state.json @ 2026-12-25T06:58:26.968Z）
+
+**下一步**：补齐其余 11 个检查与负例测试；让规则映射与生成文档的断链消失。

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/verify.mjs",
-  "generatedAt": "2026-12-25T06:58:26.968Z",
+  "generatedAt": "2026-12-25T06:59:59.622Z",
   "result": "fail",
-  "sourceDigest": "60a14dc521c4926912d184b435816111a041cf740ac19ca8a619f25f58c7c80e",
+  "sourceDigest": "ff88b7d20b8341e263ec8f6de9727ad75664ac9ff1c3613a260658c8b2e1c706",
   "counts": {
     "rules": 21,
-    "rulesCovered": 7,
-    "checks": 6,
-    "passed": 4,
-    "failed": 2,
+    "rulesCovered": 21,
+    "checks": 17,
+    "passed": 14,
+    "failed": 3,
     "articles": 6,
-    "iterations": 1,
-    "lessons": 0
+    "iterations": 2,
+    "lessons": 6
   },
   "bytes": {
     "agents": 4394,
@@ -21,29 +21,84 @@
   },
   "checks": [
     {
+      "id": "agents-table-current",
+      "ok": true,
+      "detail": "21 条规则的标题与执行者均与 rules.json 一致，且等于生成结果"
+    },
+    {
+      "id": "always-on-budget",
+      "ok": false,
+      "detail": "AGENTS.md 4394 / 4096 字节（超预算 298 字节；详细要求留在 rules.json）"
+    },
+    {
       "id": "check-contract",
       "ok": true,
-      "detail": "6 个检查模块均符合契约"
+      "detail": "17 个检查模块均符合契约"
     },
     {
       "id": "evidence-fresh",
       "ok": true,
-      "detail": "证据与源一致（60a14dc521c4…，6 个检查，结果 fail）"
+      "detail": "证据与源一致（ff88b7d20b83…，17 个检查，结果 fail）"
+    },
+    {
+      "id": "exceptions-policy",
+      "ok": true,
+      "detail": "没有例外（空表）；零例外也被结构校验"
     },
     {
       "id": "file-contract",
       "ok": true,
-      "detail": "6 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过"
+      "detail": "17 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过"
+    },
+    {
+      "id": "garden-scope",
+      "ok": true,
+      "detail": "无临时/备份/空文件；手写代码与日志无死标记（规则定义者自身除外）"
+    },
+    {
+      "id": "generated-current",
+      "ok": true,
+      "detail": "3 份生成文档与源数据逐字节一致（AGENTS.md, README.md, ITERATIONS.md）"
+    },
+    {
+      "id": "iteration-contract",
+      "ok": false,
+      "detail": "最新迭代 iter-02 的 outcome.checksTotal=6 与 evidence/state.json 的 17 不一致；最新迭代 iter-02 的 outcome.checksPassed=4 与 evidence/state.json 的 14 不一致；最新迭代 iter-02 的 outcome.checksFailed=2 与 evidence/state.json 的 3 不一致；最新迭代 iter-02 的 outcome.rulesCovered=7 与 evidence/state.json 的 21 不一致"
+    },
+    {
+      "id": "lessons-policy",
+      "ok": true,
+      "detail": "6 条失败类；5 条重复类全部编码为检查（5/5）"
     },
     {
       "id": "links-resolve",
+      "ok": true,
+      "detail": "73 个文档链接全部可解析"
+    },
+    {
+      "id": "negative-tests",
       "ok": false,
-      "detail": "14 个断链：README.md: 相对链接不存在（./checks/negative-tests.check.mjs）；README.md: 相对链接不存在（./checks/iteration-contract.check.mjs）；README.md: 相对链接不存在（./checks/schema-discipline.check.mjs）；README.md: 相对链接不存在（./checks/agents-table-current.check.mjs）；README.md: 相对链接不存在（./checks/lessons-policy.check.mjs）；README.md: 相对链接不存在（./checks/exceptions-policy.check.mjs）"
+      "detail": "缺少 tests/checks.test.mjs，尚无任何负例证明"
+    },
+    {
+      "id": "prose-scope",
+      "ok": true,
+      "detail": "6 篇手写规范文章共 12732/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头"
+    },
+    {
+      "id": "provenance",
+      "ok": true,
+      "detail": "21 条规则均可追溯到 6 篇文章；每篇都有 https 一手来源"
     },
     {
       "id": "rule-enforcement-map",
-      "ok": false,
-      "detail": "21 条规则 / 6 个可加载检查；缺口：R1.3 → negative-tests: 检查不存在或不可加载；R1.4 → iteration-contract: 检查不存在或不可加载；R2.2 → schema-discipline: 检查不存在或不可加载；R2.3 → agents-table-current: 检查不存在或不可加载；R2.4 → lessons-policy: 检查不存在或不可加载；R2.5 → exceptions-policy: 检查不存在或不可加载；R3.1 → iteration-contract: 检查不存在或不可加载；R3.2 → generated-current: 检查不存在或不可加载；R3.3 → provenance: 检查不存在或不可加载；R4.1 → always-on-budget: 检查不存在或不可加载；R4.2 → prose-scope: 检查不存在或不可加载；R6.1 → garden-scope: 检查不存在或不可加载；R6.2 → iteration-contract: 检查不存在或不可加载；R6.3 → iteration-contract: 检查不存在或不可加载"
+      "ok": true,
+      "detail": "21 条规则 ↔ 17 个检查，双向映射完整"
+    },
+    {
+      "id": "schema-discipline",
+      "ok": true,
+      "detail": "rules / iterations / lessons / exceptions 均在边界通过校验"
     },
     {
       "id": "verify-command",

@@ -1,0 +1,6 @@
+{"class":"规则已声明但强制检查尚未落地（文档先行）","occurrences":2,"enforcedBy":"rule-enforcement-map","firstSeen":"iter-01"}
+{"class":"源文件改动后未刷新证据快照，旧状态仍在冒充当前状态","occurrences":2,"enforcedBy":"evidence-fresh","firstSeen":"iter-02"}
+{"class":"生成文档引用了尚未存在的检查链接","occurrences":1,"enforcedBy":"links-resolve","firstSeen":"iter-02"}
+{"class":"规则要求全文重复塞进常驻 AGENTS.md 导致上下文膨胀超预算","occurrences":2,"enforcedBy":"always-on-budget","firstSeen":"iter-01"}
+{"class":"生成文档与规则源或证据各说各话（没有漂移检查）","occurrences":2,"enforcedBy":"generated-current","firstSeen":"iter-02"}
+{"class":"检查本身从未在坏样本上失败过，可能只是永远为真的装饰","occurrences":2,"enforcedBy":"negative-tests","firstSeen":"iter-01"}

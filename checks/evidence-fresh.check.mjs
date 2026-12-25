@@ -24,15 +24,19 @@ export async function run(ctx) {
     };
   }
   const checkFiles = ctx.files('checks').filter((f) => /^checks\/[a-z0-9-]+\.check\.mjs$/.test(f));
-  if (saved.counts?.checks !== checkFiles.length) {
-    return { ok: false, detail: `快照记录 ${saved.counts?.checks} 个检查，当前有 ${checkFiles.length} 个` };
+  const recordedTotal = (saved.counts?.checks ?? NaN) + (saved.counts?.metaTotal ?? 0);
+  if (recordedTotal !== checkFiles.length) {
+    return {
+      ok: false,
+      detail: `快照记录 ${Number.isFinite(recordedTotal) ? recordedTotal : '?'} 个检查（对象+元），当前有 ${checkFiles.length} 个`,
+    };
   }
   if (saved.result !== 'pass' && saved.result !== 'fail') {
     return { ok: false, detail: 'evidence/state.json 的 result 必须是 pass|fail' };
   }
   return {
     ok: true,
-    detail: `证据与源一致（${String(current).slice(0, 12)}…，${checkFiles.length} 个检查，结果 ${saved.result}）`,
+    detail: `证据与源一致（${String(current).slice(0, 12)}…，${checkFiles.length} 个检查=对象 ${saved.counts.checks}+元 ${saved.counts.metaTotal}，结果 ${saved.result}）`,
   };
 }
 

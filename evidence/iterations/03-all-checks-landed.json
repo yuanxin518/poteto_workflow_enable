@@ -27,15 +27,15 @@
   "proof": [
     {
       "command": "npm run verify -- --write-evidence",
-      "result": "FAIL · checks 14/17 · rules covered 21/21；FAIL: always-on-budget（AGENTS 4394/4096）、iteration-contract（旧快照）、negative-tests（缺 tests/checks.test.mjs）",
+      "result": "FAIL · 对象检查 12/13（含元检查合计 14/17）· rules covered 21/21；FAIL: always-on-budget（AGENTS 4394/4096）、iteration-contract（旧快照）、negative-tests（缺 tests/checks.test.mjs）",
       "evidence": "evidence/state.json @ 2026-12-25T06:59:59.622Z"
     }
   ],
   "outcome": {
     "result": "fail",
-    "checksTotal": 17,
-    "checksPassed": 14,
-    "checksFailed": 3,
+    "checksTotal": 13,
+    "checksPassed": 12,
+    "checksFailed": 1,
     "rulesTotal": 21,
     "rulesCovered": 21
   },

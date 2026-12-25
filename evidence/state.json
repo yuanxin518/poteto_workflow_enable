@@ -1,22 +1,25 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/verify.mjs",
-  "generatedAt": "2026-12-25T06:59:59.622Z",
+  "generatedAt": "2026-12-25T07:02:53.051Z",
   "result": "fail",
-  "sourceDigest": "ff88b7d20b8341e263ec8f6de9727ad75664ac9ff1c3613a260658c8b2e1c706",
+  "sourceDigest": "dd0af45c06ecd6bb42088b1db274a10fb125f038e4af13be04edf18289fcbe5f",
   "counts": {
     "rules": 21,
     "rulesCovered": 21,
-    "checks": 17,
-    "passed": 14,
-    "failed": 3,
+    "checks": 13,
+    "passed": 12,
+    "failed": 1,
+    "metaTotal": 4,
+    "metaPassed": 4,
+    "metaFailed": 0,
     "articles": 6,
-    "iterations": 2,
-    "lessons": 6
+    "iterations": 4,
+    "lessons": 7
   },
   "bytes": {
-    "agents": 4394,
-    "articlesTotal": 12732,
+    "agents": 4438,
+    "articlesTotal": 12789,
     "articlesMax": 2424
   },
   "checks": [
@@ -28,7 +31,7 @@
     {
       "id": "always-on-budget",
       "ok": false,
-      "detail": "AGENTS.md 4394 / 4096 字节（超预算 298 字节；详细要求留在 rules.json）"
+      "detail": "AGENTS.md 4438 / 4096 字节（超预算 342 字节；详细要求留在 rules.json）"
     },
     {
       "id": "check-contract",
@@ -38,7 +41,7 @@
     {
       "id": "evidence-fresh",
       "ok": true,
-      "detail": "证据与源一致（ff88b7d20b83…，17 个检查，结果 fail）"
+      "detail": "证据与源一致（dd0af45c06ec…，17 个检查=对象 13+元 4，结果 fail）"
     },
     {
       "id": "exceptions-policy",
@@ -62,28 +65,28 @@
     },
     {
       "id": "iteration-contract",
-      "ok": false,
-      "detail": "最新迭代 iter-02 的 outcome.checksTotal=6 与 evidence/state.json 的 17 不一致；最新迭代 iter-02 的 outcome.checksPassed=4 与 evidence/state.json 的 14 不一致；最新迭代 iter-02 的 outcome.checksFailed=2 与 evidence/state.json 的 3 不一致；最新迭代 iter-02 的 outcome.rulesCovered=7 与 evidence/state.json 的 21 不一致"
+      "ok": true,
+      "detail": "4 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-04 与快照一致"
     },
     {
       "id": "lessons-policy",
       "ok": true,
-      "detail": "6 条失败类；5 条重复类全部编码为检查（5/5）"
+      "detail": "7 条失败类；5 条重复类全部编码为检查（5/5）"
     },
     {
       "id": "links-resolve",
       "ok": true,
-      "detail": "73 个文档链接全部可解析"
+      "detail": "77 个文档链接全部可解析"
     },
     {
       "id": "negative-tests",
-      "ok": false,
-      "detail": "缺少 tests/checks.test.mjs，尚无任何负例证明"
+      "ok": true,
+      "detail": "负例测试 TAP：tests=17，pass=17，fail=0（exit 0）"
     },
     {
       "id": "prose-scope",
       "ok": true,
-      "detail": "6 篇手写规范文章共 12732/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头"
+      "detail": "6 篇手写规范文章共 12789/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头"
     },
     {
       "id": "provenance",

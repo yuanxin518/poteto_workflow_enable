@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | R1.1 | 单一验证命令 | 所有规则检查与负例测试由根命令 npm run verify 一次跑完；本地与 CI 使用同一条命令。 | verify-command |
 | R1.2 | 证据必须新鲜 | evidence/state.json 必须存在，其源摘要与当前源文件一致；通过数、失败数和规则数只来自这份证据。 | evidence-fresh |
-| R1.3 | 检查必须被负例证明 | 每个非元检查都必须由坏样本证明会失败，并由当前仓库证明好样本通过。 | negative-tests |
+| R1.3 | 检查必须被负例证明 | 除 negative-tests 自身外，每个检查都必须由坏样本证明会失败；当前仓库的通过情况由 npm run verify 独立记录。 | negative-tests |
 | R1.4 | 每次迭代留下意图与证据 | evidence/iterations/NN-*.json 必须记录重述、目标、可判定验收、非目标、改动与带命令和结果的证明。 | iteration-contract |
 | R2.1 | 每条规则都有可执行强制者 | rules/rules.json 的每条规则至少映射一个真实存在且被加载的检查；每个检查也至少服务一条规则，无孤儿。 | rule-enforcement-map |
 | R2.2 | 在边界校验结构 | rules.json、迭代记录、经验台账与例外表在读取时通过结构校验；错误必须指出具体字段。 | schema-discipline |

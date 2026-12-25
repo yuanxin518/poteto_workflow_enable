@@ -23,7 +23,7 @@
       "id": "R1.3",
       "article": "01",
       "title": "检查必须被负例证明",
-      "requirement": "每个非元检查都必须由坏样本证明会失败，并由当前仓库证明好样本通过。",
+      "requirement": "除 negative-tests 自身外，每个检查都必须由坏样本证明会失败；当前仓库的通过情况由 npm run verify 独立记录。",
       "layer": "tests",
       "enforcedBy": ["negative-tests"]
     },

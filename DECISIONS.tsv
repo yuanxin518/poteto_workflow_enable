@@ -8,3 +8,7 @@ D006	2026-12-25	iter-02	把规则覆盖 7/21 写进证据而不是藏起来	rule
 D007	2026-12-25	iter-03	补齐全部 11 个检查，让 21 条规则都有真实强制链	规则覆盖只是承诺，只有检查模块存在并被加载才可执行	evidence @ iter-03: rulesCovered=21/21, check-contract PASS
 D008	2026-12-25	iter-03	如实记录 14/17 FAIL，不为表面全绿伪造通过	检查失败本身就是下一步的工作清单；隐藏失败等于回到“我觉得完成了”	evidence @ iter-03: 3 个 FAIL 列在 state.checks
 D009	2026-12-25	iter-03	把反复出现的坏味道写进 lessons.jsonl 并绑定检查	poteto：同类错误出现两次就编码成检查，而不是再提醒一次	lessons.jsonl 6 类，5 个重复类均已绑定 enforcedBy
+D010	2026-12-25	iter-04	把负例证明与快照类检查定义为元检查，迭代 outcome 只统计对象检查	否则 iteration-contract 会拿快照与自己比较形成自指；元检查仍完整计入 state.checks 与总结果	scripts/verify.mjs META_CHECKS；state.counts 分对象/元
+D011	2026-12-25	iter-04	每个检查在临时副本上注入真实坏样本，证明它会失败	永远为真的检查只是装饰；复制仓库可避免坏样本污染本仓库	tests/checks.test.mjs；TAP tests=17 pass=17 fail=0
+D012	2026-12-25	iter-04	不在加测试的同一轮偷偷压缩 AGENTS.md	一次只做一个可验证改动，让 always-on-budget 的红灯清楚指向下一步 /no-prose 减法	evidence @ iter-04: 唯一对象失败 always-on-budget
+D013	2026-12-25	iter-04	evidence-fresh 同时校验对象检查数与元检查数，而不是只比旧的总数	把检查计数拆成对象/元后，旧断言把 13 与 17 相比导致误报；这是检查自身被真实运行抓到的 bug	checks/evidence-fresh.check.mjs；iter-04 首次快照 FAIL → 修正后 PASS

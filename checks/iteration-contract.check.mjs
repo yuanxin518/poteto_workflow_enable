@@ -69,6 +69,8 @@ export async function run(ctx) {
     const latest = items[items.length - 1]?.data;
     if (latest && latest.outcome) {
       const o = latest.outcome;
+      // outcome counts object-level checks; snapshot meta checks are reported
+      // separately in state.counts.meta* and do not affect the recorded counts.
       const pairs = [
         ['result', o.result, state.result],
         ['checksTotal', o.checksTotal, state.counts?.checks],

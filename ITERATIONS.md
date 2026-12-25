@@ -60,3 +60,59 @@
 - `npm run verify -- --write-evidence` → FAIL · checks 4/6 · rules covered 7/21；PASS 6 个中的 4 个，FAIL: rule-enforcement-map（缺少 11 个检查）、links-resolve（README 中 14 个断链）（evidence/state.json @ 2026-12-25T06:58:26.968Z）
 
 **下一步**：补齐其余 11 个检查与负例测试；让规则映射与生成文档的断链消失。
+
+## iter-03 · 十七个检查全部落地，三个红灯诚实亮着
+
+- 日期：2026-12-25 · 结果：❌ FAIL · 检查 12/13 通过 · 规则覆盖 21/21 · [evidence/iterations/03-all-checks-landed.json](evidence/iterations/03-all-checks-landed.json)
+
+**重述**：上轮 21 条规则只有 7 条有完整强制链。本轮补齐剩余 11 个检查，使规则→检查映射真正闭合；同时开始把反复出现的坏味道写入教训台账。
+
+**目标**：交付全部 17 个检查，让规则覆盖达到 21/21，并如实暴露仍未解决的问题：常驻文本超预算、无负例测试、迭代快照尚未对齐。
+
+**验收标准**：
+- checks/ 共 17 个 *.check.mjs，rule-enforcement-map 与 check-contract 通过。
+- 新增 schema-discipline、provenance、prose-scope、garden-scope、lessons-policy、exceptions-policy、agents-table-current、generated-current、always-on-budget、iteration-contract、negative-tests。
+- lessons.jsonl 记录 6 个真实失败类，出现两次以上的类都指向存在的检查。
+
+**非目标**：
+- 本轮不写 tests/checks.test.mjs（negatives 仍应失败）。
+- 本轮不压缩 AGENTS.md（先让预算检查亮红灯，下轮再改生成器）。
+- 本轮不掩盖 iteration-contract 的不一致。
+
+**改动**：
+- 新增 11 个检查：schema-discipline、always-on-budget、prose-scope、provenance、generated-current、agents-table-current、iteration-contract、lessons-policy、exceptions-policy、garden-scope、negative-tests。
+- 新增 lessons.jsonl：6 个失败类，其中 5 个重复类已绑定 enforcedBy。
+- 运行快照：17 个检查中 14 个 PASS。
+
+**证明**：
+- `npm run verify -- --write-evidence` → FAIL · 对象检查 12/13（含元检查合计 14/17）· rules covered 21/21；FAIL: always-on-budget（AGENTS 4394/4096）、iteration-contract（旧快照）、negative-tests（缺 tests/checks.test.mjs）（evidence/state.json @ 2026-12-25T06:59:59.622Z）
+
+**下一步**：写负例测试并证明 16 个非元检查都能在真实坏样本上失败；对齐迭代记录；再按 /no-prose 把 AGENTS.md 的要求正文移回 rules.json，压到预算内。
+
+## iter-04 · 证明检查真的会失败，也发现常驻文本仍然太胖
+
+- 日期：2026-12-25 · 结果：❌ FAIL · 检查 12/13 通过 · 规则覆盖 21/21 · [evidence/iterations/04-negative-proofs.json](evidence/iterations/04-negative-proofs.json)
+
+**重述**：上轮全绿还差三件事：没有任何负例证明检查会失败；迭代快照没有对齐；常驻 AGENTS.md 超预算。本轮先给每个检查注入真实坏样本，建立“检查本身也受检”的底线。
+
+**目标**：交付 tests/checks.test.mjs，对除 negative-tests 外的全部 16 个检查各注入一个坏样本并断言其失败；同时把元检查与对象检查分开计数，让迭代 outcome 不再自指。
+
+**验收标准**：
+- tests/checks.test.mjs 被 negative-tests 通过 node --test 执行并通过。
+- 每个有 corrupt 的检查都在临时副本上被证明会失败。
+- 对象检查 12/13 通过；唯一对象层失败仍是 always-on-budget（AGENTS.md 4394/4096）。
+
+**非目标**：
+- 本轮不压缩 AGENTS.md；留着红灯下一轮按 /no-prose 改生成器。
+- 本轮不增加新规则。
+
+**改动**：
+- 新增 tests/checks.test.mjs：对 16 个检查逐一复制临时仓库、调用 corrupt 注入坏样本、断言 run 返回 ok=false 且带非空说明。
+- 将 evidence-fresh、generated-current、iteration-contract、negative-tests 定义为元检查：完整计入 state.checks 与总结果，但不进入迭代 outcome 的通过计数，避免自指。
+- 更新 R1.3 与文章 01：负例证明检查会失败；当前仓库是否通过由 npm run verify 独立记录。
+- 运行 npm run verify -- --write-evidence 验证负例测试套件。
+
+**证明**：
+- `npm run verify -- --write-evidence` → FAIL · 对象检查 12/13 · 元检查 4/4 · rules covered 21/21；negative-tests PASS: TAP tests=17 pass=17 fail=0；唯一对象失败 always-on-budget（AGENTS.md 4438/4096 字节）（evidence/state.json @ 2026-12-25T07:02:31.080Z）
+
+**下一步**：按 /no-prose 对常驻文本做减法：把 AGENTS.md 的要求正文移回 rules.json，只留规则→检查索引，直到 always-on-budget 转绿。

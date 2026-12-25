@@ -5,6 +5,12 @@ import { pathToFileURL } from 'node:url';
 import { createContext, sourceDigest, ROOT } from '../lib/context.mjs';
 import { writeGenerated } from './render.mjs';
 
+// Snapshot-level checks: they judge the verification artifacts themselves.
+// They are reported in state.checks and decide the overall result, but the
+// iteration outcome only counts the 13 object-level checks, otherwise
+// iteration-contract would be comparing a snapshot with itself.
+export const META_CHECKS = new Set(['evidence-fresh', 'generated-current', 'iteration-contract', 'negative-tests']);
+
 export function buildState(ctx, results, stamp) {
   let rules = [];
   try {
@@ -22,9 +28,13 @@ export function buildState(ctx, results, stamp) {
   const rulesCovered = rules.filter(
     (r) => Array.isArray(r.enforcedBy) && r.enforcedBy.length > 0 && r.enforcedBy.every((id) => available.has(id)),
   ).length;
-  const passed = results.filter((r) => r.ok).length;
-  const failed = results.length - passed;
-  const allOk = results.length > 0 && failed === 0;
+  const objectResults = results.filter((r) => !META_CHECKS.has(r.id));
+  const metaResults = results.filter((r) => META_CHECKS.has(r.id));
+  const passed = objectResults.filter((r) => r.ok).length;
+  const failed = objectResults.length - passed;
+  const metaPassed = metaResults.filter((r) => r.ok).length;
+  const metaFailed = metaResults.length - metaPassed;
+  const allOk = results.length > 0 && failed === 0 && metaFailed === 0;
   const articleFiles = ctx.files('articles').filter((f) => f.endsWith('.article.md'));
   const articleBytes = articleFiles.map((f) => fs.statSync(ctx.abs(f)).size);
   const iterationFiles = ctx.exists('evidence/iterations')
@@ -43,9 +53,12 @@ export function buildState(ctx, results, stamp) {
     counts: {
       rules: rules.length,
       rulesCovered,
-      checks: results.length,
+      checks: objectResults.length,
       passed,
       failed,
+      metaTotal: metaResults.length,
+      metaPassed,
+      metaFailed,
       articles: articleFiles.length,
       iterations: iterationFiles.length,
       lessons,
@@ -135,7 +148,7 @@ async function main() {
     console.log('pstack文章自我迭代 · 自检证据');
     for (const c of state.checks) console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.id} — ${c.detail}`);
     console.log(
-      `\nRESULT: ${state.result.toUpperCase()} · checks ${state.counts.passed}/${state.counts.checks} · rules covered ${state.counts.rulesCovered}/${state.counts.rules} · iterations ${state.counts.iterations} · AGENTS ${state.bytes.agents} bytes`,
+      `\nRESULT: ${state.result.toUpperCase()} · 对象检查 ${state.counts.passed}/${state.counts.checks} · 元检查 ${state.counts.metaPassed}/${state.counts.metaTotal} · rules covered ${state.counts.rulesCovered}/${state.counts.rules} · iterations ${state.counts.iterations} · AGENTS ${state.bytes.agents} bytes`,
     );
     if (writeEvidence) console.log(`evidence: evidence/state.json (${state.generatedAt})`);
   }

@@ -4,3 +4,4 @@
 {"class":"规则要求全文重复塞进常驻 AGENTS.md 导致上下文膨胀超预算","occurrences":2,"enforcedBy":"always-on-budget","firstSeen":"iter-01"}
 {"class":"生成文档与规则源或证据各说各话（没有漂移检查）","occurrences":2,"enforcedBy":"generated-current","firstSeen":"iter-02"}
 {"class":"检查本身从未在坏样本上失败过，可能只是永远为真的装饰","occurrences":2,"enforcedBy":"negative-tests","firstSeen":"iter-01"}
+{"class":"拆分对象/元计数后，证据新鲜检查仍按旧的总检查数比较而误报","occurrences":1,"enforcedBy":"evidence-fresh","firstSeen":"iter-04"}

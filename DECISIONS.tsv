@@ -32,3 +32,5 @@ D030	2026-12-25	iter-11	把上游自我迭代与下游服务彻底分开：上�
 D031	2026-12-25	iter-11	下游项目本地 .poteto/ 保存自己的 engine/config/rules/README/证据/任务/批准；命令自动检测但可编辑	服务目标代码项目需要它自己的 test/lint/typecheck/build、风险策略与记录，而不是复制上游 17 个文档检查	临时 Node 项目检测出 typecheck/lint/test/build；verify PASS 5 项；finish DONE
 D032	2026-12-25	iter-11	高风险改动必须人类在交互 TTY 逐字 APPROVE，批准按工作树摘要绑定；非 TTY/脚本一律拒绝	人工审核不能只是提示；要让未批准时 finish 非零退出，改动后旧批准自动失效	auth/login.js 受保护路径 + risk high：finish/review exit 2；TTY approve 后 finish exit 0；再改后 finish exit 2
 D033	2026-12-25	iter-11	remote-enable 默认固定 v2.0.0 标签、带重试与原子替换；运行时记录排除出工作树摘要	提高安装可复现性与稳定性；避免证据/审批文件写入导致工作树摘要自变而永远过期	scripts/remote-enable.mjs；git tag v2.0.0；临时项目验证
+D034	2026-12-25	iter-12	README 一行命令改用 refs/tags/v2.0.0 的 raw 地址并内置 6 次重试	实测经 7890 代理时 raw 偶发 503；/v2.0.0/ 路径连续 503，而 /refs/tags/v2.0.0/ 可 200；固定 tag 同时保证安装可复现	scripts/render.mjs 顶部命令；临时项目实测安装 77442 字节归档成功
+D035	2026-12-25	iter-12	README 明示重试、超时、退避与原子安装承诺	稳定性属于接入体验的一部分，不能只藏在脚本里；用户需要知道失败边界与安装的一致性	README 顶部 AI 安装稳定性说明；remote-enable.mjs

@@ -6,16 +6,18 @@
 
 在目标项目根目录执行下面一条即可完成接入（目标项目需是 git 仓库，用于证据与审批绑定工作树；Node.js，自动走 `127.0.0.1:7890` 代理；需要 Node ≥ 24 以使用 `--use-env-proxy`，解压用系统 `tar`）：
 
+稳定性：一行命令固定取 tag `v2.0.0` 的 raw 脚本（`refs/tags/...`），内置最多 6 次重试（30s 超时、1.8s 递增退避）以应对 GitHub Raw 偶发 503 / 网络抖动；引导脚本下载归档同样带重试，并以暂存目录 + 旧版备份 + 原子替换方式安装，不会在失败时破坏已有安装。
+
 PowerShell：
 
 ```powershell
-$env:HTTPS_PROXY='http://127.0.0.1:7890'; node --use-env-proxy -e "fetch('https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/v2.0.0/scripts/remote-enable.mjs').then(r=>r.ok?r.text():Promise.reject(new Error('HTTP '+r.status))).then(s=>import('data:text/javascript;base64,'+Buffer.from(s).toString('base64')))"
+$env:HTTPS_PROXY='http://127.0.0.1:7890'; node --use-env-proxy -e "const u='https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/refs/tags/v2.0.0/scripts/remote-enable.mjs';(async()=>{let s;for(let i=1;i<=6;i++){try{const r=await fetch(u,{signal:AbortSignal.timeout(30000)});if(r.ok){s=await r.text();break}console.error('raw HTTP '+r.status+' (attempt '+i+'/6)')}catch(e){console.error('raw fetch failed: '+e.message+' (attempt '+i+'/6)')}await new Promise(x=>setTimeout(x,1800))}if(!s){process.exit(1)}await import('data:text/javascript;base64,'+Buffer.from(s).toString('base64'))})()"
 ```
 
 bash / zsh：
 
 ```bash
-HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'fetch("https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/v2.0.0/scripts/remote-enable.mjs").then(r=>r.ok?r.text():Promise.reject(new Error("HTTP "+r.status))).then(s=>import("data:text/javascript;base64,"+Buffer.from(s).toString("base64")))'
+HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'const u="https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/refs/tags/v2.0.0/scripts/remote-enable.mjs";(async()=>{let s;for(let i=1;i<=6;i++){try{const r=await fetch(u,{signal:AbortSignal.timeout(30000)});if(r.ok){s=await r.text();break}console.error("raw HTTP "+r.status+" (attempt "+i+"/6)")}catch(e){console.error("raw fetch failed: "+e.message+" (attempt "+i+"/6)")}await new Promise(x=>setTimeout(x,1800))}if(!s){process.exit(1)}await import("data:text/javascript;base64,"+Buffer.from(s).toString("base64"))})()'
 ```
 
 或者把下面这句话直接发给 AI：
@@ -41,11 +43,11 @@ HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'fetch("https://raw.gi
 | 规则 | 21 条，其中 21 条已有完整可执行强制链 |
 | 对象检查（规则强制链） | 13/13 通过 |
 | 元检查（快照/生成物/负例测试） | 4/4 通过；合计 17/17 项检查 |
-| 已记录迭代 | 11 轮，最新：iter-11 自我迭代与服务分离：下游项目获得自己的工程工作流关卡 |
+| 已记录迭代 | 12 轮，最新：iter-12 GitHub Raw 接入稳定性：refs/tags 地址 + 一行命令内置重试 |
 | 已编码教训 | 8 条失败类 |
 | 常驻 Agent 文本 | 1751 / 4096 字节（AGENTS.md） |
 | 手写规范文章 | 12817 / 20480 字节，单篇最大 2424 / 4096 字节 |
-| 证据快照 | 2026-12-25T08:31:49.819Z · 源摘要 `a3c3bb56107eec82…` |
+| 证据快照 | 2026-12-25T08:34:46.462Z · 源摘要 `c6872df37c5241d6…` |
 
 ## 唯一验证入口
 
@@ -111,14 +113,14 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [agents-table-current](./checks/agents-table-current.check.mjs) | ✅ | 21 条规则的标题与执行者均与 rules.json 一致，且等于生成结果 |
 | [always-on-budget](./checks/always-on-budget.check.mjs) | ✅ | AGENTS.md 1751 / 4096 字节（预算内） |
 | [check-contract](./checks/check-contract.check.mjs) | ✅ | 17 个检查模块均符合契约 |
-| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（a3c3bb56107e…，17 个检查=对象 13+元 4，结果 pass） |
+| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（c6872df37c52…，17 个检查=对象 13+元 4，结果 pass） |
 | [exceptions-policy](./checks/exceptions-policy.check.mjs) | ✅ | 没有例外（空表）；零例外也被结构校验 |
 | [file-contract](./checks/file-contract.check.mjs) | ✅ | 17 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
 | [garden-scope](./checks/garden-scope.check.mjs) | ✅ | 无临时/备份/空文件；手写代码与日志无死标记（规则定义者自身除外） |
 | [generated-current](./checks/generated-current.check.mjs) | ✅ | 3 份生成文档与源数据逐字节一致（AGENTS.md, README.md, ITERATIONS.md） |
-| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 11 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-11 与快照一致 |
+| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 12 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-12 与快照一致 |
 | [lessons-policy](./checks/lessons-policy.check.mjs) | ✅ | 8 条失败类；5 条重复类全部编码为检查（5/5） |
-| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 91 个文档链接全部可解析 |
+| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 93 个文档链接全部可解析 |
 | [negative-tests](./checks/negative-tests.check.mjs) | ✅ | 负例测试 TAP：tests=17，pass=17，fail=0（exit 0） |
 | [prose-scope](./checks/prose-scope.check.mjs) | ✅ | 6 篇手写规范文章共 12817/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头 |
 | [provenance](./checks/provenance.check.mjs) | ✅ | 21 条规则均可追溯到 6 篇文章；每篇都有 https 一手来源 |
@@ -141,6 +143,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [iter-09](./evidence/iterations/09-ai-install-first.json) | 2026-12-25 | README 调整：AI 安装置顶 | ✅ PASS | 13/13 | 21/21 |
 | [iter-10](./evidence/iterations/10-install-request-wording.json) | 2026-12-25 | README：把 AI 安装口令改成用户口吻「帮我安装项目仓库…」 | ✅ PASS | 13/13 | 21/21 |
 | [iter-11](./evidence/iterations/11-downstream-service-v2.json) | 2026-12-25 | 自我迭代与服务分离：下游项目获得自己的工程工作流关卡 | ✅ PASS | 13/13 | 21/21 |
+| [iter-12](./evidence/iterations/12-raw-retry-refs-tags.json) | 2026-12-25 | GitHub Raw 接入稳定性：refs/tags 地址 + 一行命令内置重试 | ✅ PASS | 13/13 | 21/21 |
 
 完整过程见 [ITERATIONS.md](./ITERATIONS.md) 与 `evidence/iterations/`。
 

@@ -322,3 +322,31 @@
 - `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 11 轮迭代 · 负例 17/17 · 链接 91/91 · AGENTS 1751 字节（evidence/state.json（最终快照））
 
 **下一步**：下游项目现在获得自己的工程工作流服务：本地引擎、项目命令、新鲜证据与人工审核关卡；上游只维护模板与引擎。可把 .poteto/engine/poteto.mjs finish 接入各项目 CI/合并门禁以增强强制力，并按各项目需要编辑 .poteto/config.json 的命令与审核策略。
+
+## iter-12 · GitHub Raw 接入稳定性：refs/tags 地址 + 一行命令内置重试
+
+- 日期：2026-12-25 · 结果：✅ PASS · 检查 13/13 通过 · 规则覆盖 21/21 · [evidence/iterations/12-raw-retry-refs-tags.json](evidence/iterations/12-raw-retry-refs-tags.json)
+
+**重述**：实测发现 GitHub Raw 经代理会偶发 503，按原 README 地址甚至连续失败；另外 `/v2.0.0/...` 与 commit 地址在当前环境命中 503，而 `/refs/tags/v2.0.0/...` 可用。需要让 README 的一行命令更稳定。
+
+**目标**：把 README 的 PowerShell/bash 一行命令改为 refs/tags/v2.0.0 的 raw URL，并在命令内加入最多 6 次 fetch 重试（超时 30s，退避 1.8s 递增）；在文档中说明固定 tag、重试与原子安装行为。
+
+**验收标准**：
+- README 中 PowerShell / bash 一行命令均指向 raw.githubusercontent.com/.../refs/tags/v2.0.0/scripts/remote-enable.mjs，并内置 6 次重试循环。
+- 通过 7890 代理实际执行该命令：成功从 GitHub 获取 v2.0.0 归档（77442 字节），安装到 ~/.poteto/workflow-enable（v2.0.0），并在临时 git 代码项目生成 .poteto/（engine 2.0.0、自动检测 4 条命令）、.poteto_enable.md（mode: downstream, local_workflow: .poteto）与 AGENTS.md 注入块。
+- 上游自检 npm run verify 全绿并推送。
+
+**非目标**：
+- 不修改引擎/安装器的逻辑（remote-enable 已含重试与原子替换）。
+- 不改 tag 内容；仅更新 main 上的 README 模板与文档。
+
+**改动**：
+- scripts/render.mjs：AI 安装 / PowerShell / bash 一行命令改为 refs/tags/v2.0.0 raw 地址 + 6 次重试循环（30s 超时、1.8s 退避）。
+- scripts/render.mjs：README 的版本与依赖段落补充固定 tag、重试与原子安装的稳定性说明。
+- 实测：带重试的 refs/tags 一行命令经 7890 代理成功安装 v2.0.0 并初始化临时下游项目的 .poteto/ 工作流。
+
+**证明**：
+- `（PowerShell, HTTPS_PROXY=127.0.0.1:7890）node --use-env-proxy -e "... refs/tags/v2.0.0/scripts/remote-enable.mjs ... retry loop ..."` → exit 0；[poteto-enable] 从 GitHub 获取工作流 …@v2.0.0 → 工作流 v2.0.0 已安装到 ~/.poteto/workflow-enable（77442 字节，原子替换）→ 临时项目接入成功；config.json engineVersion=2.0.0、自动检测 4 条 npm 命令；.poteto_enable.md mode=downstream / local_workflow=.poteto（临时目录 $env:TEMP\poteto-remote-v2-*（测试后已清理）；~/.poteto/workflow-enable 已是 v2.0.0）
+- `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 12 轮迭代 · 负例 17/17 · 链接 93/93 · AGENTS 1751 字节（evidence/state.json（最终快照））
+
+**下一步**：README 一行命令经 7890 代理已可稳定重试并从 tag v2.0.0 安装下游服务；后续升级版本时同步更新 README 中的 tag 与 remote-enable.mjs 的 DEFAULT_REF。

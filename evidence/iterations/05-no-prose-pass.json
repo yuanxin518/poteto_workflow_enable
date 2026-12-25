@@ -28,7 +28,7 @@
     {
       "command": "npm run verify -- --write-evidence && npm run verify",
       "result": "PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · AGENTS.md 1751/4096 字节（缩减 2687 字节，约 60.5%）· 负例 17/17 · 链接 79/79",
-      "evidence": "evidence/state.json @ 2026-12-25T07:03:37.437Z"
+      "evidence": "evidence/state.json（最终快照）；iter-05 前后 AGENTS.md 由 4438 字节降至 1751 字节"
     }
   ],
   "outcome": {

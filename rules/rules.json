@@ -135,7 +135,7 @@
       "id": "R5.2",
       "article": "05",
       "title": "检查模块契约",
-      "requirement": "每个检查必须导出 id、title、description、run；非元检查还必须导出 corrupt。run 返回 {ok, detail}。",
+      "requirement": "每个检查必须导出 id、title、description、run；除 negative-tests 自身外还必须导出 corrupt。run 返回 {ok, detail}。",
       "layer": "types",
       "enforcedBy": ["check-contract"]
     },

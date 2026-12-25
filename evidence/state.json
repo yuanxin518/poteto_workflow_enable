@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/verify.mjs",
-  "generatedAt": "2026-12-25T07:04:01.349Z",
+  "generatedAt": "2026-12-25T07:04:29.954Z",
   "result": "pass",
-  "sourceDigest": "7bad6539154a8fb7e33a6d517a09621cbf00ef1f58b794bacbead51f9fed3df2",
+  "sourceDigest": "8f5d4a55e27bf05e31c20bad8d46eefcc8873550afed85fa696ea532ad23d6f3",
   "counts": {
     "rules": 21,
     "rulesCovered": 21,
@@ -41,7 +41,7 @@
     {
       "id": "evidence-fresh",
       "ok": true,
-      "detail": "证据与源一致（7bad6539154a…，17 个检查=对象 13+元 4，结果 pass）"
+      "detail": "证据与源一致（8f5d4a55e27b…，17 个检查=对象 13+元 4，结果 pass）"
     },
     {
       "id": "exceptions-policy",

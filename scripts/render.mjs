@@ -133,7 +133,7 @@ export function renderReadme(ctx, rules, state, iterations) {
     `1. **读文章**：\`articles/\` 的 ${articles.length} 篇短文章定义“什么算达标”，每篇都回溯到 poteto 的一手来源。`,
     '2. **定规则**：`rules/rules.json` 是唯一规则源；每条规则写清归属文章、分层（architecture/types/tests/docs）与至少一个 `enforcedBy` 检查。',
     '3. **强制检查**：`checks/<id>.check.mjs` 自动被发现、加载、执行；检查失败就是红线，不靠提醒。',
-    '4. **负例证明**：`tests/checks.test.mjs` 为每个非元检查注入一个真实坏样本，证明它真的会失败，并证明当前仓库通过。',
+    '4. **负例证明**：`tests/checks.test.mjs` 对除 `negative-tests` 自身外的每个检查，在临时副本上注入一个真实坏样本，证明它真的会失败；当前仓库是否通过由 `npm run verify` 单独记录。',
     '5. **证据与快照**：`npm run verify` 产出 `evidence/state.json`；没有比当前源更新的证据，就不算过关。',
     '6. **从失败学习**：真实重复的失败类记入 `lessons.jsonl`；`occurrences ≥ 2` 必须指向一个存在的检查。例外记入 `exceptions.json`，必须带原因/到期/批准。',
     '7. **留下轨迹**：每轮读文章→发现差距→改结构→重跑→写 `evidence/iterations/NN-*.json` 与本页、`ITERATIONS.md`；决策记入 `DECISIONS.tsv`。',

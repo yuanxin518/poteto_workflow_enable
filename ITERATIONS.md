@@ -141,6 +141,6 @@
 - 把 always-on-budget 从 4438/4096 压至预算内；负例测试、映射、链接、生成物、迭代契约全绿。
 
 **证明**：
-- `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · AGENTS.md 1751/4096 字节（缩减 2687 字节，约 60.5%）· 负例 17/17 · 链接 79/79（evidence/state.json @ 2026-12-25T07:03:37.437Z）
+- `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · AGENTS.md 1751/4096 字节（缩减 2687 字节，约 60.5%）· 负例 17/17 · 链接 79/79（evidence/state.json（最终快照）；iter-05 前后 AGENTS.md 由 4438 字节降至 1751 字节）
 
 **下一步**：仓库已满足六篇文章的全部验收要求。下一步留给园丁：持续运行 npm run verify，新的失败出现两次就写入 lessons.jsonl 并编码成检查；有例外必须带期限与批准人。

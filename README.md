@@ -16,7 +16,7 @@
 | 已编码教训 | 8 条失败类 |
 | 常驻 Agent 文本 | 1751 / 4096 字节（AGENTS.md） |
 | 手写规范文章 | 12817 / 20480 字节，单篇最大 2424 / 4096 字节 |
-| 证据快照 | 2026-12-25T07:04:01.349Z · 源摘要 `7bad6539154a8fb7…` |
+| 证据快照 | 2026-12-25T07:04:29.954Z · 源摘要 `8f5d4a55e27bf05e…` |
 
 ## 唯一验证入口
 
@@ -33,7 +33,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 1. **读文章**：`articles/` 的 6 篇短文章定义“什么算达标”，每篇都回溯到 poteto 的一手来源。
 2. **定规则**：`rules/rules.json` 是唯一规则源；每条规则写清归属文章、分层（architecture/types/tests/docs）与至少一个 `enforcedBy` 检查。
 3. **强制检查**：`checks/<id>.check.mjs` 自动被发现、加载、执行；检查失败就是红线，不靠提醒。
-4. **负例证明**：`tests/checks.test.mjs` 为每个非元检查注入一个真实坏样本，证明它真的会失败，并证明当前仓库通过。
+4. **负例证明**：`tests/checks.test.mjs` 对除 `negative-tests` 自身外的每个检查，在临时副本上注入一个真实坏样本，证明它真的会失败；当前仓库是否通过由 `npm run verify` 单独记录。
 5. **证据与快照**：`npm run verify` 产出 `evidence/state.json`；没有比当前源更新的证据，就不算过关。
 6. **从失败学习**：真实重复的失败类记入 `lessons.jsonl`；`occurrences ≥ 2` 必须指向一个存在的检查。例外记入 `exceptions.json`，必须带原因/到期/批准。
 7. **留下轨迹**：每轮读文章→发现差距→改结构→重跑→写 `evidence/iterations/NN-*.json` 与本页、`ITERATIONS.md`；决策记入 `DECISIONS.tsv`。
@@ -69,7 +69,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | R4.2 | 手写 Markdown 只能是 articles/*.article.md，每篇 ≤ 4096 字节、合计 ≤ 20480 字节；其他 .md 必须带生成头。 | architecture | [prose-scope](./checks/prose-scope.check.mjs) | [04](./articles/04-prose-is-liability.article.md) |
 | R4.3 | 手写与生成 Markdown 的相对链接必须指向存在的文件；外链只允许 https:// 或 mailto:。 | tests | [links-resolve](./checks/links-resolve.check.mjs) | [04](./articles/04-prose-is-liability.article.md) |
 | R5.1 | checks/ 只允许 <id>.check.mjs 且导出 id 与文件名一致；articles/ 只允许 NN-slug.article.md；根目录只允许白名单条目。 | architecture | [file-contract](./checks/file-contract.check.mjs) | [05](./articles/05-names-are-constraints.article.md) |
-| R5.2 | 每个检查必须导出 id、title、description、run；非元检查还必须导出 corrupt。run 返回 {ok, detail}。 | types | [check-contract](./checks/check-contract.check.mjs) | [05](./articles/05-names-are-constraints.article.md) |
+| R5.2 | 每个检查必须导出 id、title、description、run；除 negative-tests 自身外还必须导出 corrupt。run 返回 {ok, detail}。 | types | [check-contract](./checks/check-contract.check.mjs) | [05](./articles/05-names-are-constraints.article.md) |
 | R5.3 | articles/ 的两位编号从 01 起连续且唯一；rules.json 的 article 字段只能引用存在的编号。 | architecture | [file-contract](./checks/file-contract.check.mjs) | [05](./articles/05-names-are-constraints.article.md) |
 | R6.1 | 不得有 *.tmp、*.bak、*.orig、*.swp、.DS_Store、Thumbs.db 或空文件；手写代码与日志不得含待办类死标记。 | architecture | [garden-scope](./checks/garden-scope.check.mjs) | [06](./articles/06-garden-and-sampling.article.md) |
 | R6.2 | evidence/iterations/ 编号从 01 起连续；最新迭代的 outcome（对象检查的 pass/fail 与各计数）必须等于 evidence/state.json 的对象检查计数。 | architecture | [iteration-contract](./checks/iteration-contract.check.mjs) | [06](./articles/06-garden-and-sampling.article.md) |
@@ -82,7 +82,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [agents-table-current](./checks/agents-table-current.check.mjs) | ✅ | 21 条规则的标题与执行者均与 rules.json 一致，且等于生成结果 |
 | [always-on-budget](./checks/always-on-budget.check.mjs) | ✅ | AGENTS.md 1751 / 4096 字节（预算内） |
 | [check-contract](./checks/check-contract.check.mjs) | ✅ | 17 个检查模块均符合契约 |
-| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（7bad6539154a…，17 个检查=对象 13+元 4，结果 pass） |
+| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（8f5d4a55e27b…，17 个检查=对象 13+元 4，结果 pass） |
 | [exceptions-policy](./checks/exceptions-policy.check.mjs) | ✅ | 没有例外（空表）；零例外也被结构校验 |
 | [file-contract](./checks/file-contract.check.mjs) | ✅ | 17 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
 | [garden-scope](./checks/garden-scope.check.mjs) | ✅ | 无临时/备份/空文件；手写代码与日志无死标记（规则定义者自身除外） |

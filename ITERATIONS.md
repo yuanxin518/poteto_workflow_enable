@@ -233,3 +233,31 @@
 - `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 8 轮迭代 · 负例 17/17 · 链接 86/86 · AGENTS 1751 字节（evidence/state.json（最终快照））
 
 **下一步**：README 中的一行命令已可在 7890 代理下从零完成安装与接入；后续如需更换代理，只改 HTTPS_PROXY 即可。
+
+## iter-09 · README 调整：AI 安装置顶
+
+- 日期：2026-12-25 · 结果：✅ PASS · 检查 13/13 通过 · 规则覆盖 21/21 · [evidence/iterations/09-ai-install-first.json](evidence/iterations/09-ai-install-first.json)
+
+**重述**：用户要求调整 README，把「AI 安装」放在最顶部，让第一次打开仓库的人/AI 第一眼就看到一行接入命令。
+
+**目标**：修改 scripts/render.mjs 的 README 模板：在标题后立刻输出「⚡ AI 安装」区块（PowerShell 与 bash/zsh 一行命令、可直接发给 AI 的文字、成功标志、代理与 Node 版本说明）；删除下方重复的「一条命令接入」章节，保留手动接入说明。
+
+**验收标准**：
+- 生成的 README.md 中 H1 标题后的第一个二级标题就是「⚡ AI 安装（把这一节直接发给 AI）」。
+- AI 安装区块包含 7890 代理的 PowerShell 与 bash/zsh 一行命令、可复制给 AI 的文本、成功标志与版本/代理说明。
+- 原下方重复的「一条命令接入：GitHub Raw → Node.js 脚本」区块已删除，保留「接入其他仓库：AGENTS.md 引用 + .poteto_enable.md 桥接」。
+- npm run verify 全绿并提交推送到 GitHub。
+
+**非目标**：
+- 不改脚本行为与规则/检查。
+- 不改变其他章节内容与顺序（仅移除重复章节）。
+
+**改动**：
+- scripts/render.mjs：在 README 模板标题后插入「⚡ AI 安装」区块（命令、AI 提示语、成功标志、代理/版本说明）。
+- scripts/render.mjs：删除下方重复的「一条命令接入：GitHub Raw → Node.js 脚本」区块，保留手动接入章节。
+- 重新渲染 README/AGENTS/ITERATIONS 并刷新证据快照。
+
+**证明**：
+- `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 9 轮迭代 · 负例 17/17 · 链接 87/87 · AGENTS 1751 字节（evidence/state.json（最终快照））
+
+**下一步**：README 顶部即 AI 安装入口；后续有同类信息调整继续改 render.mjs 模板并重新生成，不手改 README。

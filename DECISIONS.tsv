@@ -24,3 +24,5 @@ D022	2026-12-25	iter-07	引导脚本把工作流安装到稳定目录 ~/.poteto/
 D023	2026-12-25	iter-07	GitHub 归档下载后调用系统 tar 解压，不引入 npm 依赖	保持零依赖与 Node 18+ 即可运行；Windows 10+/macOS/Linux 自带 tar	remote-enable.mjs extractTarGz；bootstrap 测试
 D024	2026-12-25	iter-08	代理统一由 HTTPS_PROXY + Node --use-env-proxy 提供，不写死进脚本网络层	换代理/直连只需改环境变量；同一 Node 进程内的 raw fetch 与 codeload 归档下载都自动走代理	README PowerShell/bash 命令；Node 26.13.1 + 127.0.0.1:7890 实测成功
 D025	2026-12-25	iter-08	README 明确 --use-env-proxy 需要 Node ≥24，直连变体 Node ≥18	避免旧 Node 因不认识 flag 失败；实测环境 Node 26.13.1，代理返回 raw 200 / codeload 200	scripts/render.mjs README 模板；evidence/iterations/08-proxy-raw-bootstrap.json
+D026	2026-12-25	iter-09	README 的「AI 安装」放在 H1 后的第一个二级标题，而不是中后部	用户打开仓库先要复制安装命令；安装说明必须最显眼，详细规则可以往下读	scripts/render.mjs renderReadme 顶部区块；README.md
+D027	2026-12-25	iter-09	移除 README 下方重复的 GitHub Raw 安装章节，避免两处命令漂移	同一份命令只保留一处来源；手动桥接说明保留在下面作为进阶参考	git diff；npm run verify 全绿

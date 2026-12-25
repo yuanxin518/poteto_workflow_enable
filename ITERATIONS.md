@@ -175,3 +175,32 @@
 - `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 6 轮迭代 · 负例 17/17 · 链接 81/81 · AGENTS 1751 字节（evidence/state.json（最终快照））
 
 **下一步**：外部仓库只需一条命令接入；后续若要批量接入，可在此脚本上增加多仓库遍历（保持 opt-in），并由各仓库自己拥有规则、验证与记录。
+
+## iter-07 · 一行命令：从 GitHub Raw 拉取 Node 引导脚本并接入当前项目
+
+- 日期：2026-12-25 · 结果：✅ PASS · 检查 13/13 通过 · 规则覆盖 21/21 · [evidence/iterations/07-remote-raw-bootstrap.json](evidence/iterations/07-remote-raw-bootstrap.json)
+
+**重述**：用户希望别的项目不用手工下载压缩包或拷贝仓库，只要在项目里执行一条类似 npx / GitHub 脚本的命令，就能把 poteto 工作流接入当前项目；要求引导脚本是 Node.js（或 Python）。
+
+**目标**：新增 scripts/remote-enable.mjs：被 GitHub Raw 拉取后，把 poteto_workflow_enable 仓库的 main 分支 tar.gz 安装/刷新到稳定目录 ~/.poteto/workflow-enable，再调用已安装的 poteto-enable.mjs 对当前仓库执行 enable；在 README 写出 PowerShell/cmd 与 bash/zsh 的一行命令。
+
+**验收标准**：
+- GitHub Raw 的 remote-enable.mjs 可通过 node -e（动态 import data URL）直接执行，不需要预先 clone 本仓库。
+- 执行后工作流安装到 ~/.poteto/workflow-enable（支持 POTETO_WORKFLOW_HOME 与 POTETO_WORKFLOW_REF 覆盖），当前仓库生成 .poteto_enable.md 并向 AGENTS.md 注入引用块。
+- 首次与重复执行均可工作（幂等）；README 含可直接复制的 PowerShell/cmd 与 bash/zsh 一行命令及前置条件（Node ≥ 18、系统 tar）。
+- 本仓库 npm run verify 全部通过。
+
+**非目标**：
+- 不发布 npm registry 包（直接走 GitHub Raw + GitHub 归档下载）。
+- 不把压缩包提交进目标仓库。
+- 不依赖 curl/wget/PowerShell；仅 Node.js 全局能力 + 系统 tar。
+
+**改动**：
+- 新增 scripts/remote-enable.mjs：Node 18+ 全局 fetch 拉取 GitHub 归档、调用系统 tar 解压、拷贝到 ~/.poteto/workflow-enable，然后转发命令到已安装的 poteto-enable.mjs。
+- scripts/render.mjs 的 README 模板新增「一条命令接入：GitHub Raw → Node.js 脚本」：给出 PowerShell/cmd 与 bash/zsh 两种 node -e 命令，以及已安装后 status/disable 用法。
+- 新增本迭代记录，随后将提交并推送到 github.com/yuanxin518/poteto_workflow_enable。
+
+**证明**：
+- `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 7 轮迭代 · 负例 17/17 · 链接 84/84 · AGENTS 1751 字节（evidence/state.json（最终快照））
+
+**下一步**：推送后从 GitHub Raw 实际执行一行命令，在临时仓库验证 .poteto_enable.md 与 AGENTS.md 注入，完成端到端验证。

@@ -19,3 +19,6 @@ D017	2026-12-25	iter-05	iteration-contract 比较对象检查得出的 pass/fail
 D018	2026-12-25	iter-06	用一次脚本运行自动完成接入，而不是让用户手改 AGENTS.md	手改易错、难撤销、难统一；脚本需幂等、保留已有内容、可一键 disable 恢复	scripts/poteto-enable.mjs；临时项目端到端测试
 D019	2026-12-25	iter-06	桥接文件 .poteto_enable.md 只引用内部规则，不复制规则/检查/文章	目标仓库保持独立，规则源单一才不会漂移；桥接文件含 poteto_enable: true 与工作流链接	临时项目生成的 .poteto_enable.md；哈希幂等测试
 D020	2026-12-25	iter-06	识别开关改为 AGENTS.md 注入引用 + .poteto_enable.md，不读 .env	AGENTS.md 是跨项目自动加载的通用入口；桥接文件存在且被引用才算开启，删除/禁用可恢复	global ~/.dsh/AGENTS.md；status ON=exit 0 / OFF=exit 1
+D021	2026-12-25	iter-07	提供 GitHub Raw + node -e 一行命令作为跨项目接入入口	用户要类似 npx / curl|bash 的体验；用 Node 全局 fetch + data: URL 动态 import，不依赖 curl/bash/PowerShell	scripts/remote-enable.mjs；README 一行命令
+D022	2026-12-25	iter-07	引导脚本把工作流安装到稳定目录 ~/.poteto/workflow-enable，而非 npx 缓存或项目内压缩包	桥接文件需要长期有效的绝对引用；npx 缓存会被清理，复制压缩包会让每个仓库重复携带工作流	remote-enable.mjs 安装与覆盖逻辑；POTETO_WORKFLOW_HOME 可覆盖
+D023	2026-12-25	iter-07	GitHub 归档下载后调用系统 tar 解压，不引入 npm 依赖	保持零依赖与 Node 18+ 即可运行；Windows 10+/macOS/Linux 自带 tar	remote-enable.mjs extractTarGz；bootstrap 测试

@@ -28,3 +28,7 @@ D026	2026-12-25	iter-09	README 的「AI 安装」放在 H1 后的第一个二级
 D027	2026-12-25	iter-09	移除 README 下方重复的 GitHub Raw 安装章节，避免两处命令漂移	同一份命令只保留一处来源；手动桥接说明保留在下面作为进阶参考	git diff；npm run verify 全绿
 D028	2026-12-25	iter-10	README 的 AI 安装口令用用户第一人称「帮我安装项目仓库…」开头	这是用户会直接复制给 AI 的话；应以请求/祈使句自然表达，而不是从操作手册视角描述	README.md 顶部 AI 安装区块；scripts/render.mjs
 D029	2026-12-25	iter-10	口令仍完整包含仓库 URL、Raw 一行命令、桥接文件读取与 status 验证	语气改成用户口吻，但不丢失可执行性、验收动作与依赖的桥接约定	README.md；npm run verify 全绿
+D030	2026-12-25	iter-11	把上游自我迭代与下游服务彻底分开：上游只提供模板/引擎，下游验收只看自己的 .poteto/	用户指出目标项目没有真正执行规范/验证/人工审核；根因是把上游文档自检误当作下游验收对象	scripts/kit/poteto-engine.mjs；poteto-enable 下游脚手架；README 两种模式
+D031	2026-12-25	iter-11	下游项目本地 .poteto/ 保存自己的 engine/config/rules/README/证据/任务/批准；命令自动检测但可编辑	服务目标代码项目需要它自己的 test/lint/typecheck/build、风险策略与记录，而不是复制上游 17 个文档检查	临时 Node 项目检测出 typecheck/lint/test/build；verify PASS 5 项；finish DONE
+D032	2026-12-25	iter-11	高风险改动必须人类在交互 TTY 逐字 APPROVE，批准按工作树摘要绑定；非 TTY/脚本一律拒绝	人工审核不能只是提示；要让未批准时 finish 非零退出，改动后旧批准自动失效	auth/login.js 受保护路径 + risk high：finish/review exit 2；TTY approve 后 finish exit 0；再改后 finish exit 2
+D033	2026-12-25	iter-11	remote-enable 默认固定 v2.0.0 标签、带重试与原子替换；运行时记录排除出工作树摘要	提高安装可复现性与稳定性；避免证据/审批文件写入导致工作树摘要自变而永远过期	scripts/remote-enable.mjs；git tag v2.0.0；临时项目验证

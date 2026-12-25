@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "11",
+  "seq": 11,
+  "slug": "downstream-service-v2",
+  "title": "自我迭代与服务分离：下游项目获得自己的工程工作流关卡",
+  "date": "2026-12-25",
+  "intent": {
+    "restatement": "用户指出接入后的其他项目没有真正跑规范、验证与人工审核，并强调：上游项目的自我迭代只是验收上游自己；接到别的项目后，流程必须服务那个项目，考虑它的代码、工程验证、稳定性与人工审核，全部要落到可执行的门禁。",
+    "goal": "把接入重构为下游服务模式 v2.0.0：enable 在目标代码项目里生成独立的 .poteto/ 工作流（本地引擎、config、rules、README、任务/证据/批准目录）；本地引擎强制 start → verify → review → approve → finish 关卡：运行目标项目自己的 test/lint/typecheck/build，证据绑定 git 工作树，高风险改动必须人工交互批准；上游仓库只提供引擎与模板，不再充当目标项目的验收。",
+    "acceptance": [
+      "目标项目 enable 后生成 .poteto/（engine v2.0.0、config、rules、README、tasks/evidence/approvals 目录）、.poteto_enable.md 桥接、AGENTS.md 注入块；自动检测 Node 的 typecheck/lint/test/build 脚本（也初步支持 go test / cargo test / pytest）。",
+      "本地引擎完整实现 start / verify / review / approve / finish / status；空命令、失败命令、过期证据、未批准高风险改动、非 TTY approve 均以非零退出拒绝；人工在 TTY 逐字输入 APPROVE 后 finish 才能通过，批准绑定工作树摘要且之后改代码会失效。",
+      "运行时状态（evidence/tasks/approvals/state.json）不污染工作树摘要；上游自检 npm run verify 仍全绿（11 轮迭代、13/13 对象检查、4/4 元检查、21/21 规则覆盖、17/17 负例测试）。",
+      "remote-enable 默认固定 v2.0.0 标签、下载重试与原子替换；推送 main 与 v2.0.0 标签，并在临时代码项目用 GitHub Raw 一行命令（7890 代理）完成真实接入验证。"
+    ],
+    "nonGoals": [
+      "不把上游的 21 条规则 / 17 个检查 / evidence 应用到目标项目。",
+      "不自动安装 git hooks 或改写目标项目 CI（引擎与 finish 命令可接入 CI；自动写钩子另行决定）。",
+      "不实现加密意义上的“真人身份”证明；approve 用交互 TTY + 逐字确认 + AI 规则约束，真正强制力需把 finish 作为合并门禁。"
+    ]
+  },
+  "changes": [
+    "新增 scripts/kit/poteto-engine.mjs：项目本地引擎 v2.0.0；命令 start/verify/review/approve/finish/status；git 工作树摘要（排除 .poteto 运行时）、风险扫描（受保护路径、文件/行阈值、任务 risk/flags）、命令执行与证据、交互式人工批准、完成门禁。",
+    "重写 scripts/poteto-enable.mjs：enable 需要目标为 git 仓库；初始化 .poteto/ 脚手架（自动检测 npm/pnpm/yarn/bun scripts、go/cargo/pytest 起始命令；默认审核策略）；生成新版 .poteto_enable.md（本地工作流为主、上游仅模板）与 AGENTS.md 注入块；status 报告本地就绪与命令数；disable 默认保留 .poteto/，--purge 才删除。",
+    "scripts/render.mjs README：新增「两种模式（不要混淆）」；Top AI 安装更新为 v2.0.0 标签与下游 .poteto/ 产物；把「接入其他仓库」章节重写为下游服务模式的完整关卡说明。",
+    "scripts/remote-enable.mjs：默认 POTETO_WORKFLOW_REF=v2.0.0；fetch 失败/5xx/429 重试；安装到 ~/.poteto/workflow-enable 改为暂存目录 + 旧版本备份 + 原子切换；package.json 升到 2.0.0。",
+    "更新 DSH 用户全局 AGENTS.md 与 README 顶部：明确下游项目本地流程；不读取上游 evidence 作为自身验收；start/verify/review/approve/finish 的强制规则与 AI 不得自行 approve。"
+  ],
+  "proof": [
+    {
+      "command": "临时 git 代码项目：poteto-enable → git commit 基线 → start → 修改 src → verify → finish",
+      "result": "enable 生成 .poteto/（engine v2.0.0，自动检测 4 条 Node 命令）；verify PASS 5 项（diff-check + typecheck/lint/test/build）；finish exit 0，DONE 记录写入 .poteto/evidence；运行时记录未计入工作树摘要（仅显示 1 个文件变化）",
+      "evidence": "临时项目 $env:TEMP\\poteto-downstream-demo-* / poteto-v2-demo-*（测试后已清理）"
+    },
+    {
+      "command": "高风险任务（auth/login.js + --risk high）：verify → finish → review → approve（非 TTY / TTY）→ 修改后 finish",
+      "result": "verify PASS 并提示命中受保护路径 auth/** + risk high；finish exit 2；review exit 2；非 TTY approve exit 2（拒绝）；在交互 PTY 中人类输入 APPROVE 后记录批准；finish exit 0；随后再改一行并重新 verify，旧批准失效，finish 再次 exit 2",
+      "evidence": ".poteto/approvals/<digest>.json、.poteto/evidence/verify-*.json、done-*.json；交互终端 pty-3（已关闭）"
+    },
+    {
+      "command": "失败验证门禁：故意破坏 add() 后运行 verify",
+      "result": "verify exit 1（npm:test 失败并展示断言差异）；证据记录 allPassed=false；finish 拒绝（证据显示存在未通过命令）",
+      "evidence": "临时项目 .poteto/evidence/verify-*.json"
+    },
+    {
+      "command": "npm run verify -- --write-evidence && npm run verify",
+      "result": "PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 11 轮迭代 · 负例 17/17 · 链接 91/91 · AGENTS 1751 字节",
+      "evidence": "evidence/state.json（最终快照）"
+    }
+  ],
+  "outcome": {
+    "result": "pass",
+    "checksTotal": 13,
+    "checksPassed": 13,
+    "checksFailed": 0,
+    "rulesTotal": 21,
+    "rulesCovered": 21
+  },
+  "next": "下游项目现在获得自己的工程工作流服务：本地引擎、项目命令、新鲜证据与人工审核关卡；上游只维护模板与引擎。可把 .poteto/engine/poteto.mjs finish 接入各项目 CI/合并门禁以增强强制力，并按各项目需要编辑 .poteto/config.json 的命令与审核策略。"
+}

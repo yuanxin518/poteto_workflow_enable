@@ -4,18 +4,18 @@
 
 ## ⚡ AI 安装（把这一节直接发给 AI）
 
-在目标项目根目录执行下面一条即可完成接入（Node.js，自动走 `127.0.0.1:7890` 代理；需要 Node ≥ 24 以使用 `--use-env-proxy`，解压用系统 `tar`）：
+在目标项目根目录执行下面一条即可完成接入（目标项目需是 git 仓库，用于证据与审批绑定工作树；Node.js，自动走 `127.0.0.1:7890` 代理；需要 Node ≥ 24 以使用 `--use-env-proxy`，解压用系统 `tar`）：
 
 PowerShell：
 
 ```powershell
-$env:HTTPS_PROXY='http://127.0.0.1:7890'; node --use-env-proxy -e "fetch('https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/main/scripts/remote-enable.mjs').then(r=>r.ok?r.text():Promise.reject(new Error('HTTP '+r.status))).then(s=>import('data:text/javascript;base64,'+Buffer.from(s).toString('base64')))"
+$env:HTTPS_PROXY='http://127.0.0.1:7890'; node --use-env-proxy -e "fetch('https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/v2.0.0/scripts/remote-enable.mjs').then(r=>r.ok?r.text():Promise.reject(new Error('HTTP '+r.status))).then(s=>import('data:text/javascript;base64,'+Buffer.from(s).toString('base64')))"
 ```
 
 bash / zsh：
 
 ```bash
-HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'fetch("https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/main/scripts/remote-enable.mjs").then(r=>r.ok?r.text():Promise.reject(new Error("HTTP "+r.status))).then(s=>import("data:text/javascript;base64,"+Buffer.from(s).toString("base64")))'
+HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'fetch("https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/v2.0.0/scripts/remote-enable.mjs").then(r=>r.ok?r.text():Promise.reject(new Error("HTTP "+r.status))).then(s=>import("data:text/javascript;base64,"+Buffer.from(s).toString("base64")))'
 ```
 
 或者把下面这句话直接发给 AI：
@@ -24,9 +24,14 @@ HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'fetch("https://raw.gi
 帮我安装项目仓库 poteto_workflow_enable（https://github.com/yuanxin518/poteto_workflow_enable）到当前项目，并接入 poteto 自我迭代流程。请在当前项目根目录执行该仓库 README 顶部「AI 安装」的 GitHub Raw 一行命令（PowerShell 或 bash 对应版本），完成后读取生成的 .poteto_enable.md 与 AGENTS.md 的 poteto_enable 注入块，按其中引用的内部规则工作，并运行 status 把结果告诉我。
 ```
 
-**成功标志**：根目录出现 `.poteto_enable.md`（`poteto_enable: true`），`AGENTS.md` 出现 `poteto_enable:begin` 引用块；工作流安装到 `~/.poteto/workflow-enable`（可用 `POTETO_WORKFLOW_HOME` 覆盖）。代理不是 7890 时替换 `HTTPS_PROXY`；能直连时去掉 `HTTPS_PROXY=...` 与 `--use-env-proxy`（Node ≥ 18 即可）。
+**成功标志**：根目录出现 `.poteto_enable.md`（`poteto_enable: true`）与 `.poteto/` 本地工作流（engine / config / rules / README），`AGENTS.md` 出现 `poteto_enable:begin` 引用块；工作流引擎安装到 `~/.poteto/workflow-enable`（可用 `POTETO_WORKFLOW_HOME` 覆盖）。目标项目的验证与审核都在它自己的 `.poteto/` 中进行，上游仓库只作模板来源。代理不是 7890 时替换 `HTTPS_PROXY`；能直连时去掉 `HTTPS_PROXY=...` 与 `--use-env-proxy`（Node ≥ 18 即可）。
 
 > 用这个仓库自己收录的文章要求，改造这个仓库自己；直到可执行检查与最新快照一起证明：它达标了。
+
+## 两种模式（不要混淆）
+
+- **本仓库的自我迭代（源头）**：本仓库的 21 条规则、17 个检查、`npm run verify`、`evidence/state.json` 只验收**本仓库自己**，证明这套方法论自身成立。
+- **对下游项目的服务**：`poteto-enable` 给目标项目安装它自己的 `.poteto/` 工作流（本地引擎、`config.json`、`rules.json`、任务 / 证据 / 批准记录）。下游项目跑自己的 test/lint/typecheck/build，证据与人工审核绑定在它自己的 git 工作树；上游的规则 / 检查 / 证据**不充当**下游的验收结果。
 
 ## 当前状态
 
@@ -36,11 +41,11 @@ HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'fetch("https://raw.gi
 | 规则 | 21 条，其中 21 条已有完整可执行强制链 |
 | 对象检查（规则强制链） | 13/13 通过 |
 | 元检查（快照/生成物/负例测试） | 4/4 通过；合计 17/17 项检查 |
-| 已记录迭代 | 10 轮，最新：iter-10 README：把 AI 安装口令改成用户口吻「帮我安装项目仓库…」 |
+| 已记录迭代 | 11 轮，最新：iter-11 自我迭代与服务分离：下游项目获得自己的工程工作流关卡 |
 | 已编码教训 | 8 条失败类 |
 | 常驻 Agent 文本 | 1751 / 4096 字节（AGENTS.md） |
 | 手写规范文章 | 12817 / 20480 字节，单篇最大 2424 / 4096 字节 |
-| 证据快照 | 2026-12-25T07:34:51.921Z · 源摘要 `4451474bd2320893…` |
+| 证据快照 | 2026-12-25T08:31:49.819Z · 源摘要 `a3c3bb56107eec82…` |
 
 ## 唯一验证入口
 
@@ -106,14 +111,14 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [agents-table-current](./checks/agents-table-current.check.mjs) | ✅ | 21 条规则的标题与执行者均与 rules.json 一致，且等于生成结果 |
 | [always-on-budget](./checks/always-on-budget.check.mjs) | ✅ | AGENTS.md 1751 / 4096 字节（预算内） |
 | [check-contract](./checks/check-contract.check.mjs) | ✅ | 17 个检查模块均符合契约 |
-| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（4451474bd232…，17 个检查=对象 13+元 4，结果 pass） |
+| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（a3c3bb56107e…，17 个检查=对象 13+元 4，结果 pass） |
 | [exceptions-policy](./checks/exceptions-policy.check.mjs) | ✅ | 没有例外（空表）；零例外也被结构校验 |
 | [file-contract](./checks/file-contract.check.mjs) | ✅ | 17 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
 | [garden-scope](./checks/garden-scope.check.mjs) | ✅ | 无临时/备份/空文件；手写代码与日志无死标记（规则定义者自身除外） |
 | [generated-current](./checks/generated-current.check.mjs) | ✅ | 3 份生成文档与源数据逐字节一致（AGENTS.md, README.md, ITERATIONS.md） |
-| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 10 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-10 与快照一致 |
+| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 11 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-11 与快照一致 |
 | [lessons-policy](./checks/lessons-policy.check.mjs) | ✅ | 8 条失败类；5 条重复类全部编码为检查（5/5） |
-| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 89 个文档链接全部可解析 |
+| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 91 个文档链接全部可解析 |
 | [negative-tests](./checks/negative-tests.check.mjs) | ✅ | 负例测试 TAP：tests=17，pass=17，fail=0（exit 0） |
 | [prose-scope](./checks/prose-scope.check.mjs) | ✅ | 6 篇手写规范文章共 12817/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头 |
 | [provenance](./checks/provenance.check.mjs) | ✅ | 21 条规则均可追溯到 6 篇文章；每篇都有 https 一手来源 |
@@ -135,6 +140,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [iter-08](./evidence/iterations/08-proxy-raw-bootstrap.json) | 2026-12-25 | GitHub Raw 走 7890 代理：把一行命令真正跑通 | ✅ PASS | 13/13 | 21/21 |
 | [iter-09](./evidence/iterations/09-ai-install-first.json) | 2026-12-25 | README 调整：AI 安装置顶 | ✅ PASS | 13/13 | 21/21 |
 | [iter-10](./evidence/iterations/10-install-request-wording.json) | 2026-12-25 | README：把 AI 安装口令改成用户口吻「帮我安装项目仓库…」 | ✅ PASS | 13/13 | 21/21 |
+| [iter-11](./evidence/iterations/11-downstream-service-v2.json) | 2026-12-25 | 自我迭代与服务分离：下游项目获得自己的工程工作流关卡 | ✅ PASS | 13/13 | 21/21 |
 
 完整过程见 [ITERATIONS.md](./ITERATIONS.md) 与 `evidence/iterations/`。
 
@@ -147,26 +153,39 @@ npm run render                    # 只从当前证据重新生成三份文档
 - `lessons.jsonl`、`exceptions.json`、`DECISIONS.tsv`：教训、带期限的例外、决策日志。
 - `README.md`、`AGENTS.md`、`ITERATIONS.md`：**全部生成**，由 `scripts/render.mjs` 从源数据重建；手改即漂移，检查会失败。
 
-## 接入其他仓库：AGENTS.md 引用 + `.poteto_enable.md` 桥接
+## 接入一个代码项目：下游服务模式（`.poteto/`）
 
-别的仓库不需要复制本仓库的规则或检查。安装/持有本工作流后，在目标项目根目录执行一次：
+目标项目需要是 git 仓库（证据与人工审核绑定 git 工作树）。在目标项目根目录运行上面的 AI 安装命令，或直接运行：
 
 ```text
 node <本工作流目录>/scripts/poteto-enable.mjs --root <目标仓库>
 ```
 
-首次执行会做两件事，把目标仓库**独立地**接入这套迭代流程：
+首次执行会在目标仓库生成三部分：
 
-1. 在目标仓库根目录生成 `.poteto_enable.md`：桥接文件，写明 `poteto_enable: true` 并引用本仓库的内部迭代规则（README、AGENTS.md、rules/rules.json、规范文章、验证引擎与证据），同时给出在目标项目中如何执行这套流程的约定。
-2. 在目标仓库已有的 `AGENTS.md` 中注入一个带 `poteto_enable:begin` / `poteto_enable:end` 标记的引用块（原有内容保留，没有 AGENTS.md 则创建一个），指向 `.poteto_enable.md`。
+1. **`.poteto/` 本地工作流（真正服务目标项目）**：`engine/poteto.mjs`、`config.json`、`rules.json`、`README.md`，以及 `tasks/`、`evidence/`、`approvals/` 运行目录。
+   - `config.json` 自动检测目标项目的工程命令（Node 的 typecheck/lint/test/build scripts；也初步支持 `go test`、`cargo test`、`pytest`），可在目标项目里自行编辑；`commands` 为空时 `verify` / `finish` 会拒绝通过。
+   - 建议目标项目把 `.poteto/`（config、rules、README、engine）连同 `.poteto_enable.md` 与 `AGENTS.md` 一起提交作为基线。
+2. **`.poteto_enable.md` 桥接开关**：`poteto_enable: true`、`mode: downstream`、本地工作流位置与流程说明；上游仓库只标注为模板来源。
+3. **`AGENTS.md` 注入块**：要求 Agent 在目标项目中使用本地的 `start → verify → review → finish` 流程；`finish` 未成功不得宣称完成；高风险改动必须请人类在交互终端 `approve`，AI 不得自行批准。
 
-接入后，Agent 进入目标仓库读到 `AGENTS.md` → 读 `.poteto_enable.md` → 按它引用的 poteto 内部规则工作。目标仓库仍然独立：代码、依赖、验证命令与记录属于它自己；项目本地规则优先；接入只是引用流程，不是把两个仓库合并。
+目标项目的任务流程：
 
-- `node scripts/poteto-enable.mjs status --root <目标仓库>`：查看 ON/OFF（status 退出码：ON=0，OFF=1；加 `--json` 可机读）。
-- `sync`（或再次 `enable`）：幂等刷新桥接文件与引用块。
-- `disable --root <目标仓库>`：移除 `.poteto_enable.md` 与 `AGENTS.md` 中的注入块，目标仓库恢复独立（若 `AGENTS.md` 是脚本首次创建的，也一并移除）。
-- 识别开关是目标仓库根目录的 `.poteto_enable.md`（`poteto_enable: true`）与 `AGENTS.md` 中对它的引用；不读取 `.env`。
+```text
+node .poteto/engine/poteto.mjs start --goal "<目标>" --accept "<可验证验收证据>" [--non-goal ...] [--risk normal|high]
+# 在目标项目里实现改动（bug 先补复现/失败测试；遵循目标项目自己的 AGENTS.md 与工程规范）
+node .poteto/engine/poteto.mjs verify     # 运行目标项目自己的工程命令 + git diff --check；证据绑定当前 git 工作树
+node .poteto/engine/poteto.mjs review     # 查看风险；需要人工审核时 exit 2
+node .poteto/engine/poteto.mjs approve --by "<审核人>" --note "<意见>"   # 仅人类在交互终端逐字输入 APPROVE
+node .poteto/engine/poteto.mjs finish     # verify 全通过 + 证据新鲜 + 高风险已人工批准 才 exit 0
+```
 
+审核策略在目标项目自己的 `.poteto/config.json`：受保护路径（默认 `auth/**`、`security/**`、`migrations/**`、`infra/**`、`deploy/**`、`.github/workflows/**`、`.env*`、`*.pem`、`*.key`）、文件 / 行数阈值（默认 25 个文件 / 600 行）、`risk=high` 与 `breaking/security/migration/release` 标记都会触发人工审核；批准绑定当时的工作树摘要，之后任何改动都会让证据与批准失效。`approve` 在非交互环境（stdin 不是 TTY）直接拒绝。
+
+- `node scripts/poteto-enable.mjs status --root <目标仓库>`：查看开关、`.poteto/` 是否就绪与检测到的命令数（`--json` 可机读；status 退出码 ON=0、OFF=1）。
+- 再次 `enable` / `sync`：刷新桥接文件、引擎与本地 README，保留目标项目已有的 `config.json` 与 `rules.json`。
+- `disable --root <目标仓库>`：默认只移除 `.poteto_enable.md` 与 `AGENTS.md` 注入块，保留 `.poteto/` 中的证据历史；加 `--purge` 才删除 `.poteto/`（含证据与审核历史）。
+- **不是**把上游的 `npm run verify` 接到目标项目：目标项目的一切验收来自它自己的 `.poteto/config.json` 命令、`evidence/` 与 `approvals/`；上游自检只用于维护上游模板与引擎。
 
 ## 边界
 

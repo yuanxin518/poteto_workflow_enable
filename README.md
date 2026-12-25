@@ -12,11 +12,11 @@
 | 规则 | 21 条，其中 21 条已有完整可执行强制链 |
 | 对象检查（规则强制链） | 13/13 通过 |
 | 元检查（快照/生成物/负例测试） | 4/4 通过；合计 17/17 项检查 |
-| 已记录迭代 | 5 轮，最新：iter-05 减法：把要求正文请出常驻上下文，让预算转绿 |
+| 已记录迭代 | 6 轮，最新：iter-06 外联：一次脚本运行，AGENTS.md 引用 + .poteto_enable.md 桥接 |
 | 已编码教训 | 8 条失败类 |
 | 常驻 Agent 文本 | 1751 / 4096 字节（AGENTS.md） |
 | 手写规范文章 | 12817 / 20480 字节，单篇最大 2424 / 4096 字节 |
-| 证据快照 | 2026-12-25T07:04:29.954Z · 源摘要 `8f5d4a55e27bf05e…` |
+| 证据快照 | 2026-12-25T07:14:52.315Z · 源摘要 `3b3cc4d4f21e047b…` |
 
 ## 唯一验证入口
 
@@ -82,14 +82,14 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [agents-table-current](./checks/agents-table-current.check.mjs) | ✅ | 21 条规则的标题与执行者均与 rules.json 一致，且等于生成结果 |
 | [always-on-budget](./checks/always-on-budget.check.mjs) | ✅ | AGENTS.md 1751 / 4096 字节（预算内） |
 | [check-contract](./checks/check-contract.check.mjs) | ✅ | 17 个检查模块均符合契约 |
-| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（8f5d4a55e27b…，17 个检查=对象 13+元 4，结果 pass） |
+| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（3b3cc4d4f21e…，17 个检查=对象 13+元 4，结果 pass） |
 | [exceptions-policy](./checks/exceptions-policy.check.mjs) | ✅ | 没有例外（空表）；零例外也被结构校验 |
 | [file-contract](./checks/file-contract.check.mjs) | ✅ | 17 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
 | [garden-scope](./checks/garden-scope.check.mjs) | ✅ | 无临时/备份/空文件；手写代码与日志无死标记（规则定义者自身除外） |
 | [generated-current](./checks/generated-current.check.mjs) | ✅ | 3 份生成文档与源数据逐字节一致（AGENTS.md, README.md, ITERATIONS.md） |
-| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 5 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-05 与快照一致 |
+| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 6 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-06 与快照一致 |
 | [lessons-policy](./checks/lessons-policy.check.mjs) | ✅ | 8 条失败类；5 条重复类全部编码为检查（5/5） |
-| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 79 个文档链接全部可解析 |
+| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 81 个文档链接全部可解析 |
 | [negative-tests](./checks/negative-tests.check.mjs) | ✅ | 负例测试 TAP：tests=17，pass=17，fail=0（exit 0） |
 | [prose-scope](./checks/prose-scope.check.mjs) | ✅ | 6 篇手写规范文章共 12817/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头 |
 | [provenance](./checks/provenance.check.mjs) | ✅ | 21 条规则均可追溯到 6 篇文章；每篇都有 https 一手来源 |
@@ -106,6 +106,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [iter-03](./evidence/iterations/03-all-checks-landed.json) | 2026-12-25 | 十七个检查全部落地，三个红灯诚实亮着 | ❌ FAIL | 12/13 | 21/21 |
 | [iter-04](./evidence/iterations/04-negative-proofs.json) | 2026-12-25 | 证明检查真的会失败，也发现常驻文本仍然太胖 | ❌ FAIL | 12/13 | 21/21 |
 | [iter-05](./evidence/iterations/05-no-prose-pass.json) | 2026-12-25 | 减法：把要求正文请出常驻上下文，让预算转绿 | ✅ PASS | 13/13 | 21/21 |
+| [iter-06](./evidence/iterations/06-portable-adoption.json) | 2026-12-25 | 外联：一次脚本运行，AGENTS.md 引用 + .poteto_enable.md 桥接 | ✅ PASS | 13/13 | 21/21 |
 
 完整过程见 [ITERATIONS.md](./ITERATIONS.md) 与 `evidence/iterations/`。
 
@@ -117,6 +118,26 @@ npm run render                    # 只从当前证据重新生成三份文档
 - `evidence/state.json`：最新证据快照；`evidence/iterations/NN-slug.json`：每轮迭代的意图、改动与证明。
 - `lessons.jsonl`、`exceptions.json`、`DECISIONS.tsv`：教训、带期限的例外、决策日志。
 - `README.md`、`AGENTS.md`、`ITERATIONS.md`：**全部生成**，由 `scripts/render.mjs` 从源数据重建；手改即漂移，检查会失败。
+
+## 接入其他仓库：AGENTS.md 引用 + `.poteto_enable.md` 桥接
+
+别的仓库不需要复制本仓库的规则或检查。安装/持有本工作流后，在目标项目根目录执行一次：
+
+```text
+node <本工作流目录>/scripts/poteto-enable.mjs --root <目标仓库>
+```
+
+首次执行会做两件事，把目标仓库**独立地**接入这套迭代流程：
+
+1. 在目标仓库根目录生成 `.poteto_enable.md`：桥接文件，写明 `poteto_enable: true` 并引用本仓库的内部迭代规则（README、AGENTS.md、rules/rules.json、规范文章、验证引擎与证据），同时给出在目标项目中如何执行这套流程的约定。
+2. 在目标仓库已有的 `AGENTS.md` 中注入一个带 `poteto_enable:begin` / `poteto_enable:end` 标记的引用块（原有内容保留，没有 AGENTS.md 则创建一个），指向 `.poteto_enable.md`。
+
+接入后，Agent 进入目标仓库读到 `AGENTS.md` → 读 `.poteto_enable.md` → 按它引用的 poteto 内部规则工作。目标仓库仍然独立：代码、依赖、验证命令与记录属于它自己；项目本地规则优先；接入只是引用流程，不是把两个仓库合并。
+
+- `node scripts/poteto-enable.mjs status --root <目标仓库>`：查看 ON/OFF（status 退出码：ON=0，OFF=1；加 `--json` 可机读）。
+- `sync`（或再次 `enable`）：幂等刷新桥接文件与引用块。
+- `disable --root <目标仓库>`：移除 `.poteto_enable.md` 与 `AGENTS.md` 中的注入块，目标仓库恢复独立（若 `AGENTS.md` 是脚本首次创建的，也一并移除）。
+- 识别开关是目标仓库根目录的 `.poteto_enable.md`（`poteto_enable: true`）与 `AGENTS.md` 中对它的引用；不读取 `.env`。
 
 ## 边界
 

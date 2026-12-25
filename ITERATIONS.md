@@ -144,3 +144,34 @@
 - `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · AGENTS.md 1751/4096 字节（缩减 2687 字节，约 60.5%）· 负例 17/17 · 链接 79/79（evidence/state.json（最终快照）；iter-05 前后 AGENTS.md 由 4438 字节降至 1751 字节）
 
 **下一步**：仓库已满足六篇文章的全部验收要求。下一步留给园丁：持续运行 npm run verify，新的失败出现两次就写入 lessons.jsonl 并编码成检查；有例外必须带期限与批准人。
+
+## iter-06 · 外联：一次脚本运行，AGENTS.md 引用 + .poteto_enable.md 桥接
+
+- 日期：2026-12-25 · 结果：✅ PASS · 检查 13/13 通过 · 规则覆盖 21/21 · [evidence/iterations/06-portable-adoption.json](evidence/iterations/06-portable-adoption.json)
+
+**重述**：用户希望别的项目无需 fork 或被合并，也能走同一套 poteto 自我迭代流程：首次执行脚本时在目标仓库 AGENTS.md 注入引用，并在根目录生成 .poteto_enable.md，后者引用本仓库的内部迭代规则；目标仓库仍保持独立。
+
+**目标**：提供可重复执行、可撤销的接入脚本 scripts/poteto-enable.mjs：默认 enable 幂等生成桥接文件并注入 AGENTS 引用块；status 识别开关；disable 完整撤销；并更新文档与全局 DSH 指引，让进入已接入项目的 Agent 自动按内部规则工作。
+
+**验收标准**：
+- 在有既有 AGENTS.md 的临时项目中首次 enable：生成 .poteto_enable.md（poteto_enable: true、引用内部规则），AGENTS.md 追加 marker 块且保留原有内容。
+- 重复 enable 后两个文件哈希不变；status 返回 ON 且退出码 0；disable 后原 AGENTS.md 内容恢复、桥接文件移除、status 返回 OFF。
+- 没有 AGENTS.md 的项目首次 enable 会创建它；disable 时若它由脚本首次创建则一并移除。
+- 本仓库 npm run verify 仍全部通过（对象 13/13、元 4/4、规则 21/21）。
+
+**非目标**：
+- 不把目标仓库的代码/依赖/文章/检查复制进本仓库，也不把本仓库规则复制进目标仓库。
+- 不恢复 .env 开关逻辑；识别只看 .poteto_enable.md 与 AGENTS.md 引用。
+- 不修改任何真实外部项目，只在临时目录验证接入/撤销。
+
+**改动**：
+- 新增 scripts/poteto-enable.mjs：支持 enable（默认，幂等）、sync、status（含 --json）、disable；自动寻找目标 git 根或使用 --root；保留已有 AGENTS.md 内容；桥接文件含 frontmatter（poteto_enable: true、workflow_home、created_agents）、内部规则链接与执行约定。
+- package.json 增加 bin: poteto-enable -> ./scripts/poteto-enable.mjs，便于作为依赖安装后通过 npx/bin 调用。
+- scripts/render.mjs 的 README 模板增加「接入其他仓库：AGENTS.md 引用 + .poteto_enable.md 桥接」章节。
+- 更新 DSH 用户全局 AGENTS.md：若项目根存在 .poteto_enable.md 且项目 AGENTS.md 有注入引用，则读取并遵循；否则忽略。
+
+**证明**：
+- `node scripts/poteto-enable.mjs --root <临时项目> / status / disable` → 首次 enable：生成 .poteto_enable.md、AGENTS.md 注入引用块且原内容保留；第二次 enable：两个文件哈希不变（幂等）；status ON exit 0；disable 后原 AGENTS.md 恢复、桥接文件移除、status OFF；无 AGENTS 的新项目 enable 创建 AGENTS.md，disable 时移除（临时目录端到端测试输出（$env:TEMP\poteto-adopt-test-*，已清理））
+- `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 6 轮迭代 · 负例 17/17 · 链接 81/81 · AGENTS 1751 字节（evidence/state.json（最终快照））
+
+**下一步**：外部仓库只需一条命令接入；后续若要批量接入，可在此脚本上增加多仓库遍历（保持 opt-in），并由各仓库自己拥有规则、验证与记录。

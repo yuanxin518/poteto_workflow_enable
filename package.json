@@ -7,6 +7,9 @@
   "engines": {
     "node": ">=22"
   },
+  "bin": {
+    "poteto-enable": "./scripts/poteto-enable.mjs"
+  },
   "scripts": {
     "verify": "node scripts/verify.mjs",
     "render": "node scripts/render.mjs"

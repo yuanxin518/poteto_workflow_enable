@@ -16,3 +16,6 @@ D014	2026-12-25	iter-05	只把 AGENTS.md 的要求正文列删掉，而不是调
 D015	2026-12-25	iter-05	要求正文只留在 rules.json，标题+执行者索引留在 AGENTS.md	/no-prose：能由机器读取的源承载详情，常驻上下文只保留定位信息	rules/rules.json；生成后的 AGENTS.md
 D016	2026-12-25	iter-05	全绿后仍保留负例与元检查，不因“已经通过”而删掉它们	通过不是删除验尸工具的理由；以后每次改规则或渲染器，负例能抓住回归	npm run verify 最终快照
 D017	2026-12-25	iter-05	iteration-contract 比较对象检查得出的 pass/fail，而不是总 state.result	总结果包含正在生成快照的元检查，和最新迭代 outcome 比较会形成自指循环；对象层结论才是迭代记录应承诺的内容	checks/iteration-contract.check.mjs；iter-05 快照 PASS
+D018	2026-12-25	iter-06	用一次脚本运行自动完成接入，而不是让用户手改 AGENTS.md	手改易错、难撤销、难统一；脚本需幂等、保留已有内容、可一键 disable 恢复	scripts/poteto-enable.mjs；临时项目端到端测试
+D019	2026-12-25	iter-06	桥接文件 .poteto_enable.md 只引用内部规则，不复制规则/检查/文章	目标仓库保持独立，规则源单一才不会漂移；桥接文件含 poteto_enable: true 与工作流链接	临时项目生成的 .poteto_enable.md；哈希幂等测试
+D020	2026-12-25	iter-06	识别开关改为 AGENTS.md 注入引用 + .poteto_enable.md，不读 .env	AGENTS.md 是跨项目自动加载的通用入口；桥接文件存在且被引用才算开启，删除/禁用可恢复	global ~/.dsh/AGENTS.md；status ON=exit 0 / OFF=exit 1

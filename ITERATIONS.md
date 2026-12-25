@@ -204,3 +204,32 @@
 - `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 7 轮迭代 · 负例 17/17 · 链接 84/84 · AGENTS 1751 字节（evidence/state.json（最终快照））
 
 **下一步**：推送后从 GitHub Raw 实际执行一行命令，在临时仓库验证 .poteto_enable.md 与 AGENTS.md 注入，完成端到端验证。
+
+## iter-08 · GitHub Raw 走 7890 代理：把一行命令真正跑通
+
+- 日期：2026-12-25 · 结果：✅ PASS · 检查 13/13 通过 · 规则覆盖 21/21 · [evidence/iterations/08-proxy-raw-bootstrap.json](evidence/iterations/08-proxy-raw-bootstrap.json)
+
+**重述**：用户说明 GitHub Raw 需要用 7890 代理访问，而当前 Node 默认 fetch 直连 raw.githubusercontent.com 会超时；要让 README 里的 Node 一行命令和引导脚本在代理环境下真正可执行并端到端接入。
+
+**目标**：把一行命令改为 HTTPS_PROXY=http://127.0.0.1:7890 + Node --use-env-proxy；验证从 raw 取 remote-enable.mjs、经代理下载 codeload 归档并安装到 ~/.poteto/workflow-enable、再对临时项目完成接入与关闭的完整链路。
+
+**验收标准**：
+- README 的 PowerShell 与 bash/zsh 命令都写明 7890 代理设置与 --use-env-proxy，并给出 Node 版本与 tar 前置条件。
+- 在临时仓库执行带代理的 Node 一行命令成功：远端 raw 脚本被拉取并执行，归档 54,420 字节安装到 ~/.poteto/workflow-enable。
+- 临时仓库生成 .poteto_enable.md（workflow_home 指向 ~/.poteto/workflow-enable），AGENTS.md 注入引用块且原规则保留；status ON 退出 0；disable 后恢复。
+- 本仓库 npm run verify 全绿，并推送提交到 GitHub。
+
+**非目标**：
+- 不把代理硬编码进 remote-enable.mjs 的网络栈（继续复用 Node 的 HTTPS_PROXY + --use-env-proxy，换代理只改环境变量）。
+- 不新增运行时 npm 依赖。
+
+**改动**：
+- scripts/render.mjs README 模板：PowerShell / bash-zsh 一行命令加入 HTTPS_PROXY=http://127.0.0.1:7890 与 node --use-env-proxy；补充代理/版本/解压说明。
+- 实测带代理的 GitHub Raw 一行命令：remote-enable.mjs 拉取成功；codeload 归档 54,420 字节；安装并接入临时项目成功；status ON；disable 恢复原 AGENTS.md。
+- 新增本迭代记录与决策；提交并推送到 github.com/yuanxin518/poteto_workflow_enable。
+
+**证明**：
+- `$env:HTTPS_PROXY='http://127.0.0.1:7890'; node --use-env-proxy -e "fetch('<raw remote-enable.mjs>').then(...).then(s=>import('data:text/javascript;base64,...'))"` → exit 0；输出：[poteto-enable] 从 GitHub 获取工作流 … 工作流已安装到 C:\Users\hyx\.poteto\workflow-enable（压缩包 54420 字节）→ 已接入临时项目；生成 .poteto_enable.md（poteto_enable: true）并向 AGENTS.md 注入块；原 Local project rule. 保留；status ON exit 0；disable 移除文件与注入块（临时目录 $env:TEMP\poteto-raw-test-*（测试后已清理））
+- `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 8 轮迭代 · 负例 17/17 · 链接 86/86 · AGENTS 1751 字节（evidence/state.json（最终快照））
+
+**下一步**：README 中的一行命令已可在 7890 代理下从零完成安装与接入；后续如需更换代理，只改 HTTPS_PROXY 即可。

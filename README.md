@@ -12,11 +12,11 @@
 | 规则 | 21 条，其中 21 条已有完整可执行强制链 |
 | 对象检查（规则强制链） | 13/13 通过 |
 | 元检查（快照/生成物/负例测试） | 4/4 通过；合计 17/17 项检查 |
-| 已记录迭代 | 7 轮，最新：iter-07 一行命令：从 GitHub Raw 拉取 Node 引导脚本并接入当前项目 |
+| 已记录迭代 | 8 轮，最新：iter-08 GitHub Raw 走 7890 代理：把一行命令真正跑通 |
 | 已编码教训 | 8 条失败类 |
 | 常驻 Agent 文本 | 1751 / 4096 字节（AGENTS.md） |
 | 手写规范文章 | 12817 / 20480 字节，单篇最大 2424 / 4096 字节 |
-| 证据快照 | 2026-12-25T07:19:15.342Z · 源摘要 `3b7dd2577211cf78…` |
+| 证据快照 | 2026-12-25T07:28:55.481Z · 源摘要 `62578d615a712e82…` |
 
 ## 唯一验证入口
 
@@ -82,14 +82,14 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [agents-table-current](./checks/agents-table-current.check.mjs) | ✅ | 21 条规则的标题与执行者均与 rules.json 一致，且等于生成结果 |
 | [always-on-budget](./checks/always-on-budget.check.mjs) | ✅ | AGENTS.md 1751 / 4096 字节（预算内） |
 | [check-contract](./checks/check-contract.check.mjs) | ✅ | 17 个检查模块均符合契约 |
-| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（3b7dd2577211…，17 个检查=对象 13+元 4，结果 pass） |
+| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（62578d615a71…，17 个检查=对象 13+元 4，结果 pass） |
 | [exceptions-policy](./checks/exceptions-policy.check.mjs) | ✅ | 没有例外（空表）；零例外也被结构校验 |
 | [file-contract](./checks/file-contract.check.mjs) | ✅ | 17 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
 | [garden-scope](./checks/garden-scope.check.mjs) | ✅ | 无临时/备份/空文件；手写代码与日志无死标记（规则定义者自身除外） |
 | [generated-current](./checks/generated-current.check.mjs) | ✅ | 3 份生成文档与源数据逐字节一致（AGENTS.md, README.md, ITERATIONS.md） |
-| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 7 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-07 与快照一致 |
+| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 8 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-08 与快照一致 |
 | [lessons-policy](./checks/lessons-policy.check.mjs) | ✅ | 8 条失败类；5 条重复类全部编码为检查（5/5） |
-| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 84 个文档链接全部可解析 |
+| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 86 个文档链接全部可解析 |
 | [negative-tests](./checks/negative-tests.check.mjs) | ✅ | 负例测试 TAP：tests=17，pass=17，fail=0（exit 0） |
 | [prose-scope](./checks/prose-scope.check.mjs) | ✅ | 6 篇手写规范文章共 12817/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头 |
 | [provenance](./checks/provenance.check.mjs) | ✅ | 21 条规则均可追溯到 6 篇文章；每篇都有 https 一手来源 |
@@ -108,6 +108,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [iter-05](./evidence/iterations/05-no-prose-pass.json) | 2026-12-25 | 减法：把要求正文请出常驻上下文，让预算转绿 | ✅ PASS | 13/13 | 21/21 |
 | [iter-06](./evidence/iterations/06-portable-adoption.json) | 2026-12-25 | 外联：一次脚本运行，AGENTS.md 引用 + .poteto_enable.md 桥接 | ✅ PASS | 13/13 | 21/21 |
 | [iter-07](./evidence/iterations/07-remote-raw-bootstrap.json) | 2026-12-25 | 一行命令：从 GitHub Raw 拉取 Node 引导脚本并接入当前项目 | ✅ PASS | 13/13 | 21/21 |
+| [iter-08](./evidence/iterations/08-proxy-raw-bootstrap.json) | 2026-12-25 | GitHub Raw 走 7890 代理：把一行命令真正跑通 | ✅ PASS | 13/13 | 21/21 |
 
 完整过程见 [ITERATIONS.md](./ITERATIONS.md) 与 `evidence/iterations/`。
 
@@ -144,19 +145,23 @@ node <本工作流目录>/scripts/poteto-enable.mjs --root <目标仓库>
 
 在目标项目根目录执行下面任意一条即可（不必把压缩包放进项目；工作流会安装到 `~/.poteto/workflow-enable`，可用 `POTETO_WORKFLOW_HOME` 覆盖）：
 
-PowerShell / cmd.exe：
+> GitHub Raw 默认走本机代理 `http://127.0.0.1:7890`：下面两条命令都设置了 `HTTPS_PROXY` 并使用 Node 的 `--use-env-proxy`，所以拉取 raw 脚本与随后下载 GitHub 归档（codeload）都会走这个代理。代理地址不同就替换掉；如果你的网络可直连，去掉 `HTTPS_PROXY=...` 与 `--use-env-proxy` 即可。
+
+PowerShell：
 
 ```powershell
-node -e "fetch('https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/main/scripts/remote-enable.mjs').then(r=>r.ok?r.text():Promise.reject(new Error('HTTP '+r.status))).then(s=>import('data:text/javascript;base64,'+Buffer.from(s).toString('base64')))"
+$env:HTTPS_PROXY='http://127.0.0.1:7890'; node --use-env-proxy -e "fetch('https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/main/scripts/remote-enable.mjs').then(r=>r.ok?r.text():Promise.reject(new Error('HTTP '+r.status))).then(s=>import('data:text/javascript;base64,'+Buffer.from(s).toString('base64')))"
 ```
 
 bash / zsh：
 
 ```bash
-node -e 'fetch("https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/main/scripts/remote-enable.mjs").then(r=>r.ok?r.text():Promise.reject(new Error("HTTP "+r.status))).then(s=>import("data:text/javascript;base64,"+Buffer.from(s).toString("base64")))'
+HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'fetch("https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/main/scripts/remote-enable.mjs").then(r=>r.ok?r.text():Promise.reject(new Error("HTTP "+r.status))).then(s=>import("data:text/javascript;base64,"+Buffer.from(s).toString("base64")))'
 ```
 
-它做的事：Node 从 GitHub Raw 拉取并执行 [`scripts/remote-enable.mjs`](./scripts/remote-enable.mjs) → 下载本仓库 `main` 分支的 tar.gz 并安装/刷新到 `~/.poteto/workflow-enable` → 调用已安装的 `scripts/poteto-enable.mjs`，在当前仓库生成 `.poteto_enable.md` 并在 `AGENTS.md` 中注入引用块。需要 Node.js ≥ 18（建议 22）；解压使用系统自带的 `tar`（Windows 10+、macOS、Linux 可用）。
+版本与依赖：`--use-env-proxy` 需要 Node.js ≥ 24（本机 Node 26.13.1 已实测）；不需要代理时 Node ≥ 18 即可（去掉代理参数的变体）。解压使用系统自带的 `tar`（Windows 10+、macOS、Linux 可用），不依赖 curl/PowerShell 下载器。
+
+它做的事：Node 从 GitHub Raw 拉取并执行 [`scripts/remote-enable.mjs`](./scripts/remote-enable.mjs) → 下载本仓库 `main` 分支的 tar.gz 并安装/刷新到 `~/.poteto/workflow-enable` → 调用已安装的 `scripts/poteto-enable.mjs`，在当前仓库生成 `.poteto_enable.md` 并在 `AGENTS.md` 中注入引用块。
 
 安装完成后也可以直接使用已安装的脚本（在目标项目根目录运行）：
 

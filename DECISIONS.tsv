@@ -22,3 +22,5 @@ D020	2026-12-25	iter-06	识别开关改为 AGENTS.md 注入引用 + .poteto_enab
 D021	2026-12-25	iter-07	提供 GitHub Raw + node -e 一行命令作为跨项目接入入口	用户要类似 npx / curl|bash 的体验；用 Node 全局 fetch + data: URL 动态 import，不依赖 curl/bash/PowerShell	scripts/remote-enable.mjs；README 一行命令
 D022	2026-12-25	iter-07	引导脚本把工作流安装到稳定目录 ~/.poteto/workflow-enable，而非 npx 缓存或项目内压缩包	桥接文件需要长期有效的绝对引用；npx 缓存会被清理，复制压缩包会让每个仓库重复携带工作流	remote-enable.mjs 安装与覆盖逻辑；POTETO_WORKFLOW_HOME 可覆盖
 D023	2026-12-25	iter-07	GitHub 归档下载后调用系统 tar 解压，不引入 npm 依赖	保持零依赖与 Node 18+ 即可运行；Windows 10+/macOS/Linux 自带 tar	remote-enable.mjs extractTarGz；bootstrap 测试
+D024	2026-12-25	iter-08	代理统一由 HTTPS_PROXY + Node --use-env-proxy 提供，不写死进脚本网络层	换代理/直连只需改环境变量；同一 Node 进程内的 raw fetch 与 codeload 归档下载都自动走代理	README PowerShell/bash 命令；Node 26.13.1 + 127.0.0.1:7890 实测成功
+D025	2026-12-25	iter-08	README 明确 --use-env-proxy 需要 Node ≥24，直连变体 Node ≥18	避免旧 Node 因不认识 flag 失败；实测环境 Node 26.13.1，代理返回 raw 200 / codeload 200	scripts/render.mjs README 模板；evidence/iterations/08-proxy-raw-bootstrap.json

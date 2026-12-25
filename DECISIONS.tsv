@@ -1,0 +1,4 @@
+id	date	iteration	decision	why	evidence
+D001	2026-12-25	iter-01	先写文章与规则源，不先写检查	文章定义“什么算达标”，没有它检查就是无源之水；poteto 也要求规则从真实约束里长出来	rules/rules.json；articles/*.article.md
+D002	2026-12-25	iter-01	没有检查时结论强制为 FAIL	空集不能算通过；这是对“验证不是感觉”的第一条落实	evidence/state.json @ iter-01：checks 0/0, result fail
+D003	2026-12-25	iter-01	规则同时登记预期 check id，而不是等实现后再补映射	让缺口可被看见：rulesCovered 直接从 0/21 起步	evidence/state.json counts.rulesCovered=0

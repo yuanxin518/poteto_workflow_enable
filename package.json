@@ -1,0 +1,14 @@
+{
+  "name": "pstack-article-self-iteration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "把 pstack 的方法论用在这个仓库自己身上，直到它通过自己文章的全部验收要求。",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "render": "node scripts/render.mjs"
+  }
+}

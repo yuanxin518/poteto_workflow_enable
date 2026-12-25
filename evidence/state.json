@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/verify.mjs",
+  "generatedAt": "2026-12-25T06:57:33.887Z",
+  "result": "fail",
+  "sourceDigest": "6537b61d2659fb2f77d2555f0c85b9806696f55a59ad9894870b78168aaa9f83",
+  "counts": {
+    "rules": 21,
+    "rulesCovered": 0,
+    "checks": 0,
+    "passed": 0,
+    "failed": 0,
+    "articles": 6,
+    "iterations": 0,
+    "lessons": 0
+  },
+  "bytes": {
+    "agents": 4394,
+    "articlesTotal": 12732,
+    "articlesMax": 2424
+  },
+  "checks": []
+}

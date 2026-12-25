@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "project": "pstack文章自我迭代",
+  "source": "poteto（Lauren Tan）的 pstack 方法论；详见 articles/*.article.md",
+  "rules": [
+    {
+      "id": "R1.1",
+      "article": "01",
+      "title": "单一验证命令",
+      "requirement": "所有规则检查与负例测试由根命令 npm run verify 一次跑完；本地与 CI 使用同一条命令。",
+      "layer": "architecture",
+      "enforcedBy": ["verify-command"]
+    },
+    {
+      "id": "R1.2",
+      "article": "01",
+      "title": "证据必须新鲜",
+      "requirement": "evidence/state.json 必须存在，其源摘要与当前源文件一致；通过数、失败数和规则数只来自这份证据。",
+      "layer": "architecture",
+      "enforcedBy": ["evidence-fresh"]
+    },
+    {
+      "id": "R1.3",
+      "article": "01",
+      "title": "检查必须被负例证明",
+      "requirement": "每个非元检查都必须由坏样本证明会失败，并由当前仓库证明好样本通过。",
+      "layer": "tests",
+      "enforcedBy": ["negative-tests"]
+    },
+    {
+      "id": "R1.4",
+      "article": "01",
+      "title": "每次迭代留下意图与证据",
+      "requirement": "evidence/iterations/NN-*.json 必须记录重述、目标、可判定验收、非目标、改动与带命令和结果的证明。",
+      "layer": "architecture",
+      "enforcedBy": ["iteration-contract"]
+    },
+    {
+      "id": "R2.1",
+      "article": "02",
+      "title": "每条规则都有可执行强制者",
+      "requirement": "rules/rules.json 的每条规则至少映射一个真实存在且被加载的检查；每个检查也至少服务一条规则，无孤儿。",
+      "layer": "architecture",
+      "enforcedBy": ["rule-enforcement-map"]
+    },
+    {
+      "id": "R2.2",
+      "article": "02",
+      "title": "在边界校验结构",
+      "requirement": "rules.json、迭代记录、经验台账与例外表在读取时通过结构校验；错误必须指出具体字段。",
+      "layer": "types",
+      "enforcedBy": ["schema-discipline"]
+    },
+    {
+      "id": "R2.3",
+      "article": "02",
+      "title": "规则表由机器生成",
+      "requirement": "AGENTS.md 的规则→强制手段表由 render.mjs 从 rules.json 生成，并逐行与源一致。",
+      "layer": "architecture",
+      "enforcedBy": ["agents-table-current"]
+    },
+    {
+      "id": "R2.4",
+      "article": "02",
+      "title": "重复两次的教训必须编码成检查",
+      "requirement": "lessons.jsonl 中 occurrences ≥ 2 的失败类必须填写存在且被加载的 enforcedBy 检查。",
+      "layer": "tests",
+      "enforcedBy": ["lessons-policy"]
+    },
+    {
+      "id": "R2.5",
+      "article": "02",
+      "title": "例外必须可审计",
+      "requirement": "exceptions.json 的每条例外必须有文件、行号、原因、到期日与批准人；缺字段、越界或过期即失败。",
+      "layer": "architecture",
+      "enforcedBy": ["exceptions-policy"]
+    },
+    {
+      "id": "R3.1",
+      "article": "03",
+      "title": "先重述意图再动手",
+      "requirement": "每份迭代记录先给出 restatement、goal、可判定的 acceptance 与明确的 nonGoals；缺一项即失败。",
+      "layer": "docs",
+      "enforcedBy": ["iteration-contract"]
+    },
+    {
+      "id": "R3.2",
+      "article": "03",
+      "title": "生成文档不得漂移",
+      "requirement": "README.md、AGENTS.md、ITERATIONS.md 必须与 render.mjs 从源数据重新渲染的结果逐字节一致。",
+      "layer": "architecture",
+      "enforcedBy": ["generated-current"]
+    },
+    {
+      "id": "R3.3",
+      "article": "03",
+      "title": "每条规则可追溯到文章",
+      "requirement": "每条规则归属一篇 *.article.md，文章正文出现其编号；每篇文章至少承载一条规则并含 https 来源链接。",
+      "layer": "docs",
+      "enforcedBy": ["provenance"]
+    },
+    {
+      "id": "R4.1",
+      "article": "04",
+      "title": "常驻文本有字节预算",
+      "requirement": "AGENTS.md 是唯一常驻 Agent 指令文件，UTF-8 字节数必须 ≤ 4096，只放执行入口与规则→检查索引。",
+      "layer": "architecture",
+      "enforcedBy": ["always-on-budget"]
+    },
+    {
+      "id": "R4.2",
+      "article": "04",
+      "title": "手写散文只限规范文章",
+      "requirement": "手写 Markdown 只能是 articles/*.article.md，每篇 ≤ 4096 字节、合计 ≤ 20480 字节；其他 .md 必须带生成头。",
+      "layer": "architecture",
+      "enforcedBy": ["prose-scope"]
+    },
+    {
+      "id": "R4.3",
+      "article": "04",
+      "title": "文档链接必须可解析",
+      "requirement": "手写与生成 Markdown 的相对链接必须指向存在的文件；外链只允许 https:// 或 mailto:。",
+      "layer": "tests",
+      "enforcedBy": ["links-resolve"]
+    },
+    {
+      "id": "R5.1",
+      "article": "05",
+      "title": "文件名编码角色",
+      "requirement": "checks/ 只允许 <id>.check.mjs 且导出 id 与文件名一致；articles/ 只允许 NN-slug.article.md；根目录只允许白名单条目。",
+      "layer": "architecture",
+      "enforcedBy": ["file-contract"]
+    },
+    {
+      "id": "R5.2",
+      "article": "05",
+      "title": "检查模块契约",
+      "requirement": "每个检查必须导出 id、title、description、run；非元检查还必须导出 corrupt。run 返回 {ok, detail}。",
+      "layer": "types",
+      "enforcedBy": ["check-contract"]
+    },
+    {
+      "id": "R5.3",
+      "article": "05",
+      "title": "文章编号唯一且连续",
+      "requirement": "articles/ 的两位编号从 01 起连续且唯一；rules.json 的 article 字段只能引用存在的编号。",
+      "layer": "architecture",
+      "enforcedBy": ["file-contract"]
+    },
+    {
+      "id": "R6.1",
+      "article": "06",
+      "title": "仓库不留垃圾与死标记",
+      "requirement": "不得有 *.tmp、*.bak、*.orig、*.swp、.DS_Store、Thumbs.db 或空文件；手写代码与日志不得含待办类死标记。",
+      "layer": "architecture",
+      "enforcedBy": ["garden-scope"]
+    },
+    {
+      "id": "R6.2",
+      "article": "06",
+      "title": "迭代连续且与最新快照一致",
+      "requirement": "evidence/iterations/ 编号从 01 起连续；最新迭代的 outcome 必须等于 evidence/state.json 的 result 与各计数。",
+      "layer": "architecture",
+      "enforcedBy": ["iteration-contract"]
+    },
+    {
+      "id": "R6.3",
+      "article": "06",
+      "title": "每次迭代有决策与可重跑证明",
+      "requirement": "DECISIONS.tsv 必须覆盖每一轮迭代；每轮 proof 至少有一条同时带 command 与 result 的证据。",
+      "layer": "docs",
+      "enforcedBy": ["iteration-contract"]
+    }
+  ]
+}

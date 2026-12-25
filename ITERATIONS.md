@@ -116,3 +116,31 @@
 - `npm run verify -- --write-evidence` → FAIL · 对象检查 12/13 · 元检查 4/4 · rules covered 21/21；negative-tests PASS: TAP tests=17 pass=17 fail=0；唯一对象失败 always-on-budget（AGENTS.md 4438/4096 字节）（evidence/state.json @ 2026-12-25T07:02:31.080Z）
 
 **下一步**：按 /no-prose 对常驻文本做减法：把 AGENTS.md 的要求正文移回 rules.json，只留规则→检查索引，直到 always-on-budget 转绿。
+
+## iter-05 · 减法：把要求正文请出常驻上下文，让预算转绿
+
+- 日期：2026-12-25 · 结果：✅ PASS · 检查 13/13 通过 · 规则覆盖 21/21 · [evidence/iterations/05-no-prose-pass.json](evidence/iterations/05-no-prose-pass.json)
+
+**重述**：负例与对象/元分离都已就位，唯一未过的 always-on-budget 指出：AGENTS.md 把每条规则的完整要求又抄了一遍，4,438 字节超出 4,096 预算。这不是靠加字能修的，必须做减法。
+
+**目标**：修改 render.mjs，让 AGENTS.md 只保留执行入口与“规则 / 标题 / 执行者”三列索引；要求的完整正文只留在 rules/rules.json。重生成文档后让 always-on-budget 转绿，且不破坏任何规则。
+
+**验收标准**：
+- renderAgents 去掉要求正文列；AGENTS.md 重生成后明显小于 4,096 字节。
+- all checks 全部 PASS；npm run verify 退出码为 0。
+- 对象检查 13/13、元检查 4/4 通过；迭代 outcome 与最新证据快照一致。
+
+**非目标**：
+- 不删除、不弱化任何一条规则或检查。
+- 不新增第二份手写规则摘要。
+- 本轮不做新的功能扩张。
+
+**改动**：
+- scripts/render.mjs：AGENTS_VERBOSE 从 true 改为 false；常驻表由四列（含要求正文）缩为三列（规则 id / 标题 / 执行者）。
+- 重生成 README.md、AGENTS.md、ITERATIONS.md；刷新 evidence/state.json 快照。
+- 把 always-on-budget 从 4438/4096 压至预算内；负例测试、映射、链接、生成物、迭代契约全绿。
+
+**证明**：
+- `npm run verify -- --write-evidence && npm run verify` → PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · AGENTS.md 1751/4096 字节（缩减 2687 字节，约 60.5%）· 负例 17/17 · 链接 79/79（evidence/state.json @ 2026-12-25T07:03:37.437Z）
+
+**下一步**：仓库已满足六篇文章的全部验收要求。下一步留给园丁：持续运行 npm run verify，新的失败出现两次就写入 lessons.jsonl 并编码成检查；有例外必须带期限与批准人。

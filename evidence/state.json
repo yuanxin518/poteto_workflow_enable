@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/verify.mjs",
-  "generatedAt": "2026-12-25T07:02:53.051Z",
-  "result": "fail",
-  "sourceDigest": "dd0af45c06ecd6bb42088b1db274a10fb125f038e4af13be04edf18289fcbe5f",
+  "generatedAt": "2026-12-25T07:04:01.349Z",
+  "result": "pass",
+  "sourceDigest": "7bad6539154a8fb7e33a6d517a09621cbf00ef1f58b794bacbead51f9fed3df2",
   "counts": {
     "rules": 21,
     "rulesCovered": 21,
     "checks": 13,
-    "passed": 12,
-    "failed": 1,
+    "passed": 13,
+    "failed": 0,
     "metaTotal": 4,
     "metaPassed": 4,
     "metaFailed": 0,
     "articles": 6,
-    "iterations": 4,
-    "lessons": 7
+    "iterations": 5,
+    "lessons": 8
   },
   "bytes": {
-    "agents": 4438,
-    "articlesTotal": 12789,
+    "agents": 1751,
+    "articlesTotal": 12817,
     "articlesMax": 2424
   },
   "checks": [
@@ -30,8 +30,8 @@
     },
     {
       "id": "always-on-budget",
-      "ok": false,
-      "detail": "AGENTS.md 4438 / 4096 字节（超预算 342 字节；详细要求留在 rules.json）"
+      "ok": true,
+      "detail": "AGENTS.md 1751 / 4096 字节（预算内）"
     },
     {
       "id": "check-contract",
@@ -41,7 +41,7 @@
     {
       "id": "evidence-fresh",
       "ok": true,
-      "detail": "证据与源一致（dd0af45c06ec…，17 个检查=对象 13+元 4，结果 fail）"
+      "detail": "证据与源一致（7bad6539154a…，17 个检查=对象 13+元 4，结果 pass）"
     },
     {
       "id": "exceptions-policy",
@@ -66,17 +66,17 @@
     {
       "id": "iteration-contract",
       "ok": true,
-      "detail": "4 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-04 与快照一致"
+      "detail": "5 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-05 与快照一致"
     },
     {
       "id": "lessons-policy",
       "ok": true,
-      "detail": "7 条失败类；5 条重复类全部编码为检查（5/5）"
+      "detail": "8 条失败类；5 条重复类全部编码为检查（5/5）"
     },
     {
       "id": "links-resolve",
       "ok": true,
-      "detail": "77 个文档链接全部可解析"
+      "detail": "79 个文档链接全部可解析"
     },
     {
       "id": "negative-tests",
@@ -86,7 +86,7 @@
     {
       "id": "prose-scope",
       "ok": true,
-      "detail": "6 篇手写规范文章共 12789/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头"
+      "detail": "6 篇手写规范文章共 12817/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头"
     },
     {
       "id": "provenance",

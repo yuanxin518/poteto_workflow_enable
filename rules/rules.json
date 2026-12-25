@@ -159,7 +159,7 @@
       "id": "R6.2",
       "article": "06",
       "title": "迭代连续且与最新快照一致",
-      "requirement": "evidence/iterations/ 编号从 01 起连续；最新迭代的 outcome 必须等于 evidence/state.json 的 result 与各计数。",
+      "requirement": "evidence/iterations/ 编号从 01 起连续；最新迭代的 outcome（对象检查的 pass/fail 与各计数）必须等于 evidence/state.json 的对象检查计数。",
       "layer": "architecture",
       "enforcedBy": ["iteration-contract"]
     },

@@ -71,8 +71,12 @@ export async function run(ctx) {
       const o = latest.outcome;
       // outcome counts object-level checks; snapshot meta checks are reported
       // separately in state.counts.meta* and do not affect the recorded counts.
+      // outcome.result is the object-level verdict derived from object counts.
+      // Overall state.result also includes snapshot meta checks; comparing to
+      // that would create a self-referential cycle while a snapshot is written.
+      const objectVerdict = state.counts?.checks > 0 && state.counts?.failed === 0 ? 'pass' : 'fail';
       const pairs = [
-        ['result', o.result, state.result],
+        ['result', o.result, objectVerdict],
         ['checksTotal', o.checksTotal, state.counts?.checks],
         ['checksPassed', o.checksPassed, state.counts?.passed],
         ['checksFailed', o.checksFailed, state.counts?.failed],
@@ -80,7 +84,7 @@ export async function run(ctx) {
         ['rulesCovered', o.rulesCovered, state.counts?.rulesCovered],
       ];
       for (const [key, a, b] of pairs) {
-        if (a !== b) problems.push(`最新迭代 iter-${latest.id} 的 outcome.${key}=${JSON.stringify(a)} 与 evidence/state.json 的 ${JSON.stringify(b)} 不一致`);
+        if (a !== b) problems.push(`最新迭代 iter-${latest.id} 的 outcome.${key}=${JSON.stringify(a)} 与 evidence/state.json 的对象检查结论 ${JSON.stringify(b)} 不一致`);
       }
     }
   }

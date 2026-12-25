@@ -12,3 +12,7 @@ D010	2026-12-25	iter-04	把负例证明与快照类检查定义为元检查，�
 D011	2026-12-25	iter-04	每个检查在临时副本上注入真实坏样本，证明它会失败	永远为真的检查只是装饰；复制仓库可避免坏样本污染本仓库	tests/checks.test.mjs；TAP tests=17 pass=17 fail=0
 D012	2026-12-25	iter-04	不在加测试的同一轮偷偷压缩 AGENTS.md	一次只做一个可验证改动，让 always-on-budget 的红灯清楚指向下一步 /no-prose 减法	evidence @ iter-04: 唯一对象失败 always-on-budget
 D013	2026-12-25	iter-04	evidence-fresh 同时校验对象检查数与元检查数，而不是只比旧的总数	把检查计数拆成对象/元后，旧断言把 13 与 17 相比导致误报；这是检查自身被真实运行抓到的 bug	checks/evidence-fresh.check.mjs；iter-04 首次快照 FAIL → 修正后 PASS
+D014	2026-12-25	iter-05	只把 AGENTS.md 的要求正文列删掉，而不是调高 4096 预算	预算被突破说明常驻文本重复了 rules.json 已有内容；调高预算会让上下文膨胀合法化	scripts/render.mjs AGENTS_VERBOSE=false
+D015	2026-12-25	iter-05	要求正文只留在 rules.json，标题+执行者索引留在 AGENTS.md	/no-prose：能由机器读取的源承载详情，常驻上下文只保留定位信息	rules/rules.json；生成后的 AGENTS.md
+D016	2026-12-25	iter-05	全绿后仍保留负例与元检查，不因“已经通过”而删掉它们	通过不是删除验尸工具的理由；以后每次改规则或渲染器，负例能抓住回归	npm run verify 最终快照
+D017	2026-12-25	iter-05	iteration-contract 比较对象检查得出的 pass/fail，而不是总 state.result	总结果包含正在生成快照的元检查，和最新迭代 outcome 比较会形成自指循环；对象层结论才是迭代记录应承诺的内容	checks/iteration-contract.check.mjs；iter-05 快照 PASS

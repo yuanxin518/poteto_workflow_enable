@@ -8,26 +8,26 @@
 
 ## 规则 → 强制手段
 
-| 规则 | 标题 | 要求（详见 rules.json） | 执行者（checks/<id>.check.mjs） |
-| --- | --- | --- | --- |
-| R1.1 | 单一验证命令 | 所有规则检查与负例测试由根命令 npm run verify 一次跑完；本地与 CI 使用同一条命令。 | verify-command |
-| R1.2 | 证据必须新鲜 | evidence/state.json 必须存在，其源摘要与当前源文件一致；通过数、失败数和规则数只来自这份证据。 | evidence-fresh |
-| R1.3 | 检查必须被负例证明 | 除 negative-tests 自身外，每个检查都必须由坏样本证明会失败；当前仓库的通过情况由 npm run verify 独立记录。 | negative-tests |
-| R1.4 | 每次迭代留下意图与证据 | evidence/iterations/NN-*.json 必须记录重述、目标、可判定验收、非目标、改动与带命令和结果的证明。 | iteration-contract |
-| R2.1 | 每条规则都有可执行强制者 | rules/rules.json 的每条规则至少映射一个真实存在且被加载的检查；每个检查也至少服务一条规则，无孤儿。 | rule-enforcement-map |
-| R2.2 | 在边界校验结构 | rules.json、迭代记录、经验台账与例外表在读取时通过结构校验；错误必须指出具体字段。 | schema-discipline |
-| R2.3 | 规则表由机器生成 | AGENTS.md 的规则→强制手段表由 render.mjs 从 rules.json 生成，并逐行与源一致。 | agents-table-current |
-| R2.4 | 重复两次的教训必须编码成检查 | lessons.jsonl 中 occurrences ≥ 2 的失败类必须填写存在且被加载的 enforcedBy 检查。 | lessons-policy |
-| R2.5 | 例外必须可审计 | exceptions.json 的每条例外必须有文件、行号、原因、到期日与批准人；缺字段、越界或过期即失败。 | exceptions-policy |
-| R3.1 | 先重述意图再动手 | 每份迭代记录先给出 restatement、goal、可判定的 acceptance 与明确的 nonGoals；缺一项即失败。 | iteration-contract |
-| R3.2 | 生成文档不得漂移 | README.md、AGENTS.md、ITERATIONS.md 必须与 render.mjs 从源数据重新渲染的结果逐字节一致。 | generated-current |
-| R3.3 | 每条规则可追溯到文章 | 每条规则归属一篇 *.article.md，文章正文出现其编号；每篇文章至少承载一条规则并含 https 来源链接。 | provenance |
-| R4.1 | 常驻文本有字节预算 | AGENTS.md 是唯一常驻 Agent 指令文件，UTF-8 字节数必须 ≤ 4096，只放执行入口与规则→检查索引。 | always-on-budget |
-| R4.2 | 手写散文只限规范文章 | 手写 Markdown 只能是 articles/*.article.md，每篇 ≤ 4096 字节、合计 ≤ 20480 字节；其他 .md 必须带生成头。 | prose-scope |
-| R4.3 | 文档链接必须可解析 | 手写与生成 Markdown 的相对链接必须指向存在的文件；外链只允许 https:// 或 mailto:。 | links-resolve |
-| R5.1 | 文件名编码角色 | checks/ 只允许 <id>.check.mjs 且导出 id 与文件名一致；articles/ 只允许 NN-slug.article.md；根目录只允许白名单条目。 | file-contract |
-| R5.2 | 检查模块契约 | 每个检查必须导出 id、title、description、run；非元检查还必须导出 corrupt。run 返回 {ok, detail}。 | check-contract |
-| R5.3 | 文章编号唯一且连续 | articles/ 的两位编号从 01 起连续且唯一；rules.json 的 article 字段只能引用存在的编号。 | file-contract |
-| R6.1 | 仓库不留垃圾与死标记 | 不得有 *.tmp、*.bak、*.orig、*.swp、.DS_Store、Thumbs.db 或空文件；手写代码与日志不得含待办类死标记。 | garden-scope |
-| R6.2 | 迭代连续且与最新快照一致 | evidence/iterations/ 编号从 01 起连续；最新迭代的 outcome 必须等于 evidence/state.json 的 result 与各计数。 | iteration-contract |
-| R6.3 | 每次迭代有决策与可重跑证明 | DECISIONS.tsv 必须覆盖每一轮迭代；每轮 proof 至少有一条同时带 command 与 result 的证据。 | iteration-contract |
+| 规则 | 标题 | 执行者（checks/<id>.check.mjs） |
+| --- | --- | --- |
+| R1.1 | 单一验证命令 | verify-command |
+| R1.2 | 证据必须新鲜 | evidence-fresh |
+| R1.3 | 检查必须被负例证明 | negative-tests |
+| R1.4 | 每次迭代留下意图与证据 | iteration-contract |
+| R2.1 | 每条规则都有可执行强制者 | rule-enforcement-map |
+| R2.2 | 在边界校验结构 | schema-discipline |
+| R2.3 | 规则表由机器生成 | agents-table-current |
+| R2.4 | 重复两次的教训必须编码成检查 | lessons-policy |
+| R2.5 | 例外必须可审计 | exceptions-policy |
+| R3.1 | 先重述意图再动手 | iteration-contract |
+| R3.2 | 生成文档不得漂移 | generated-current |
+| R3.3 | 每条规则可追溯到文章 | provenance |
+| R4.1 | 常驻文本有字节预算 | always-on-budget |
+| R4.2 | 手写散文只限规范文章 | prose-scope |
+| R4.3 | 文档链接必须可解析 | links-resolve |
+| R5.1 | 文件名编码角色 | file-contract |
+| R5.2 | 检查模块契约 | check-contract |
+| R5.3 | 文章编号唯一且连续 | file-contract |
+| R6.1 | 仓库不留垃圾与死标记 | garden-scope |
+| R6.2 | 迭代连续且与最新快照一致 | iteration-contract |
+| R6.3 | 每次迭代有决策与可重跑证明 | iteration-contract |

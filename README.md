@@ -8,15 +8,15 @@
 
 | 指标 | 快照值 |
 | --- | --- |
-| 结论 | **❌ FAIL** |
+| 结论 | **✅ PASS** |
 | 规则 | 21 条，其中 21 条已有完整可执行强制链 |
-| 对象检查（规则强制链） | 12/13 通过 |
-| 元检查（快照/生成物/负例测试） | 4/4 通过；合计 16/17 项检查 |
-| 已记录迭代 | 4 轮，最新：iter-04 证明检查真的会失败，也发现常驻文本仍然太胖 |
-| 已编码教训 | 7 条失败类 |
-| 常驻 Agent 文本 | 4438 / 4096 字节（AGENTS.md） |
-| 手写规范文章 | 12789 / 20480 字节，单篇最大 2424 / 4096 字节 |
-| 证据快照 | 2026-12-25T07:02:53.051Z · 源摘要 `dd0af45c06ecd6bb…` |
+| 对象检查（规则强制链） | 13/13 通过 |
+| 元检查（快照/生成物/负例测试） | 4/4 通过；合计 17/17 项检查 |
+| 已记录迭代 | 5 轮，最新：iter-05 减法：把要求正文请出常驻上下文，让预算转绿 |
+| 已编码教训 | 8 条失败类 |
+| 常驻 Agent 文本 | 1751 / 4096 字节（AGENTS.md） |
+| 手写规范文章 | 12817 / 20480 字节，单篇最大 2424 / 4096 字节 |
+| 证据快照 | 2026-12-25T07:04:01.349Z · 源摘要 `7bad6539154a8fb7…` |
 
 ## 唯一验证入口
 
@@ -72,7 +72,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | R5.2 | 每个检查必须导出 id、title、description、run；非元检查还必须导出 corrupt。run 返回 {ok, detail}。 | types | [check-contract](./checks/check-contract.check.mjs) | [05](./articles/05-names-are-constraints.article.md) |
 | R5.3 | articles/ 的两位编号从 01 起连续且唯一；rules.json 的 article 字段只能引用存在的编号。 | architecture | [file-contract](./checks/file-contract.check.mjs) | [05](./articles/05-names-are-constraints.article.md) |
 | R6.1 | 不得有 *.tmp、*.bak、*.orig、*.swp、.DS_Store、Thumbs.db 或空文件；手写代码与日志不得含待办类死标记。 | architecture | [garden-scope](./checks/garden-scope.check.mjs) | [06](./articles/06-garden-and-sampling.article.md) |
-| R6.2 | evidence/iterations/ 编号从 01 起连续；最新迭代的 outcome 必须等于 evidence/state.json 的 result 与各计数。 | architecture | [iteration-contract](./checks/iteration-contract.check.mjs) | [06](./articles/06-garden-and-sampling.article.md) |
+| R6.2 | evidence/iterations/ 编号从 01 起连续；最新迭代的 outcome（对象检查的 pass/fail 与各计数）必须等于 evidence/state.json 的对象检查计数。 | architecture | [iteration-contract](./checks/iteration-contract.check.mjs) | [06](./articles/06-garden-and-sampling.article.md) |
 | R6.3 | DECISIONS.tsv 必须覆盖每一轮迭代；每轮 proof 至少有一条同时带 command 与 result 的证据。 | docs | [iteration-contract](./checks/iteration-contract.check.mjs) | [06](./articles/06-garden-and-sampling.article.md) |
 
 ## 最近一次检查结果
@@ -80,18 +80,18 @@ npm run render                    # 只从当前证据重新生成三份文档
 | 检查 | 状态 | 观察 |
 | --- | --- | --- |
 | [agents-table-current](./checks/agents-table-current.check.mjs) | ✅ | 21 条规则的标题与执行者均与 rules.json 一致，且等于生成结果 |
-| [always-on-budget](./checks/always-on-budget.check.mjs) | ❌ | AGENTS.md 4438 / 4096 字节（超预算 342 字节；详细要求留在 rules.json） |
+| [always-on-budget](./checks/always-on-budget.check.mjs) | ✅ | AGENTS.md 1751 / 4096 字节（预算内） |
 | [check-contract](./checks/check-contract.check.mjs) | ✅ | 17 个检查模块均符合契约 |
-| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（dd0af45c06ec…，17 个检查=对象 13+元 4，结果 fail） |
+| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（7bad6539154a…，17 个检查=对象 13+元 4，结果 pass） |
 | [exceptions-policy](./checks/exceptions-policy.check.mjs) | ✅ | 没有例外（空表）；零例外也被结构校验 |
 | [file-contract](./checks/file-contract.check.mjs) | ✅ | 17 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
 | [garden-scope](./checks/garden-scope.check.mjs) | ✅ | 无临时/备份/空文件；手写代码与日志无死标记（规则定义者自身除外） |
 | [generated-current](./checks/generated-current.check.mjs) | ✅ | 3 份生成文档与源数据逐字节一致（AGENTS.md, README.md, ITERATIONS.md） |
-| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 4 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-04 与快照一致 |
-| [lessons-policy](./checks/lessons-policy.check.mjs) | ✅ | 7 条失败类；5 条重复类全部编码为检查（5/5） |
-| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 77 个文档链接全部可解析 |
+| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 5 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-05 与快照一致 |
+| [lessons-policy](./checks/lessons-policy.check.mjs) | ✅ | 8 条失败类；5 条重复类全部编码为检查（5/5） |
+| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 79 个文档链接全部可解析 |
 | [negative-tests](./checks/negative-tests.check.mjs) | ✅ | 负例测试 TAP：tests=17，pass=17，fail=0（exit 0） |
-| [prose-scope](./checks/prose-scope.check.mjs) | ✅ | 6 篇手写规范文章共 12789/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头 |
+| [prose-scope](./checks/prose-scope.check.mjs) | ✅ | 6 篇手写规范文章共 12817/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头 |
 | [provenance](./checks/provenance.check.mjs) | ✅ | 21 条规则均可追溯到 6 篇文章；每篇都有 https 一手来源 |
 | [rule-enforcement-map](./checks/rule-enforcement-map.check.mjs) | ✅ | 21 条规则 ↔ 17 个检查，双向映射完整 |
 | [schema-discipline](./checks/schema-discipline.check.mjs) | ✅ | rules / iterations / lessons / exceptions 均在边界通过校验 |
@@ -105,6 +105,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [iter-02](./evidence/iterations/02-first-enforcers.json) | 2026-12-25 | 先让六条检查真的会执行 | ❌ FAIL | 4/6 | 7/21 |
 | [iter-03](./evidence/iterations/03-all-checks-landed.json) | 2026-12-25 | 十七个检查全部落地，三个红灯诚实亮着 | ❌ FAIL | 12/13 | 21/21 |
 | [iter-04](./evidence/iterations/04-negative-proofs.json) | 2026-12-25 | 证明检查真的会失败，也发现常驻文本仍然太胖 | ❌ FAIL | 12/13 | 21/21 |
+| [iter-05](./evidence/iterations/05-no-prose-pass.json) | 2026-12-25 | 减法：把要求正文请出常驻上下文，让预算转绿 | ✅ PASS | 13/13 | 21/21 |
 
 完整过程见 [ITERATIONS.md](./ITERATIONS.md) 与 `evidence/iterations/`。
 

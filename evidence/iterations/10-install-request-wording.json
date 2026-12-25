@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "10",
+  "seq": 10,
+  "slug": "install-request-wording",
+  "title": "README：把 AI 安装口令改成用户口吻「帮我安装项目仓库…」",
+  "date": "2026-12-25",
+  "intent": {
+    "restatement": "用户指出 README 顶部发给 AI 的文字应像用户下指令：「帮我安装项目仓库…到当前项目并接入流程」，而不是读起来像给操作者的步骤说明。",
+    "goal": "修改 scripts/render.mjs 中 README 的「直接发给 AI」文本：引导句改为「或者把下面这句话直接发给 AI」，口令以「帮我安装项目仓库 poteto_workflow_enable（GitHub URL）到当前项目，并接入 poteto 自我迭代流程」开头，并保留执行顶部一行命令、读取桥接文件、运行 status 的完整要求。",
+    "acceptance": [
+      "README.md 顶部 AI 安装区块中的可复制口令以「帮我安装项目仓库」开头，包含仓库 URL、GitHub Raw 一行命令的执行要求、读取 .poteto_enable.md 与 AGENTS.md 注入块、运行 status。",
+      "README.md 由 render.mjs 重新生成，无手改；npm run verify 全绿。",
+      "提交推送到 GitHub，并刷新本机 ~/.poteto/workflow-enable。"
+    ],
+    "nonGoals": [
+      "不改变安装命令、脚本行为或规则/检查。",
+      "不调整 README 其他章节顺序。"
+    ]
+  },
+  "changes": [
+    "scripts/render.mjs：把「或者把下面这段直接发给 AI：」改为「或者把下面这句话直接发给 AI：」。",
+    "scripts/render.mjs：将 AI 口令改为「帮我安装项目仓库 poteto_workflow_enable（https://github.com/yuanxin518/poteto_workflow_enable）到当前项目，并接入 poteto 自我迭代流程。…」。",
+    "重新渲染 README/AGENTS/ITERATIONS、刷新证据快照、自检通过后提交并推送。"
+  ],
+  "proof": [
+    {
+      "command": "npm run verify -- --write-evidence && npm run verify",
+      "result": "PASS · 对象检查 13/13 · 元检查 4/4 · rules covered 21/21 · 10 轮迭代 · 负例 17/17 · 链接 87/87 · AGENTS 1751 字节",
+      "evidence": "evidence/state.json（最终快照）"
+    }
+  ],
+  "outcome": {
+    "result": "pass",
+    "checksTotal": 13,
+    "checksPassed": 13,
+    "checksFailed": 0,
+    "rulesTotal": 21,
+    "rulesCovered": 21
+  },
+  "next": "README 顶部可直接复制「帮我安装项目仓库…」这句给任意 AI；之后改文案继续改 render.mjs 模板并重新生成。"
+}

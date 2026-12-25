@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/verify.mjs",
-  "generatedAt": "2026-12-25T07:31:15.975Z",
+  "generatedAt": "2026-12-25T07:34:51.921Z",
   "result": "pass",
-  "sourceDigest": "d0a49aa2b8c98a840983461b74a50bcf7cfb0f1f9be68c03b7bce2c2ad8ed808",
+  "sourceDigest": "4451474bd2320893017bd52909072ec58024b474bb7721a6e37320aab08fdb2a",
   "counts": {
     "rules": 21,
     "rulesCovered": 21,
@@ -14,7 +14,7 @@
     "metaPassed": 4,
     "metaFailed": 0,
     "articles": 6,
-    "iterations": 9,
+    "iterations": 10,
     "lessons": 8
   },
   "bytes": {
@@ -41,7 +41,7 @@
     {
       "id": "evidence-fresh",
       "ok": true,
-      "detail": "证据与源一致（d0a49aa2b8c9…，17 个检查=对象 13+元 4，结果 pass）"
+      "detail": "证据与源一致（4451474bd232…，17 个检查=对象 13+元 4，结果 pass）"
     },
     {
       "id": "exceptions-policy",
@@ -66,7 +66,7 @@
     {
       "id": "iteration-contract",
       "ok": true,
-      "detail": "9 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-09 与快照一致"
+      "detail": "10 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-10 与快照一致"
     },
     {
       "id": "lessons-policy",
@@ -76,7 +76,7 @@
     {
       "id": "links-resolve",
       "ok": true,
-      "detail": "87 个文档链接全部可解析"
+      "detail": "89 个文档链接全部可解析"
     },
     {
       "id": "negative-tests",

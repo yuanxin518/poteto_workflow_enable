@@ -18,10 +18,10 @@ bash / zsh：
 HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'fetch("https://raw.githubusercontent.com/yuanxin518/poteto_workflow_enable/main/scripts/remote-enable.mjs").then(r=>r.ok?r.text():Promise.reject(new Error("HTTP "+r.status))).then(s=>import("data:text/javascript;base64,"+Buffer.from(s).toString("base64")))'
 ```
 
-或者把下面这段直接发给 AI：
+或者把下面这句话直接发给 AI：
 
 ```text
-请在当前项目根目录执行本 README 顶部「AI 安装」的 GitHub Raw 一行命令（PowerShell 或 bash 对应版本），把 poteto 自我迭代接入当前项目。完成后读取生成的 .poteto_enable.md 与 AGENTS.md 中的 poteto_enable 注入块，按其中引用的内部规则工作，并运行 status 把结果告诉我。
+帮我安装项目仓库 poteto_workflow_enable（https://github.com/yuanxin518/poteto_workflow_enable）到当前项目，并接入 poteto 自我迭代流程。请在当前项目根目录执行该仓库 README 顶部「AI 安装」的 GitHub Raw 一行命令（PowerShell 或 bash 对应版本），完成后读取生成的 .poteto_enable.md 与 AGENTS.md 的 poteto_enable 注入块，按其中引用的内部规则工作，并运行 status 把结果告诉我。
 ```
 
 **成功标志**：根目录出现 `.poteto_enable.md`（`poteto_enable: true`），`AGENTS.md` 出现 `poteto_enable:begin` 引用块；工作流安装到 `~/.poteto/workflow-enable`（可用 `POTETO_WORKFLOW_HOME` 覆盖）。代理不是 7890 时替换 `HTTPS_PROXY`；能直连时去掉 `HTTPS_PROXY=...` 与 `--use-env-proxy`（Node ≥ 18 即可）。
@@ -36,11 +36,11 @@ HTTPS_PROXY=http://127.0.0.1:7890 node --use-env-proxy -e 'fetch("https://raw.gi
 | 规则 | 21 条，其中 21 条已有完整可执行强制链 |
 | 对象检查（规则强制链） | 13/13 通过 |
 | 元检查（快照/生成物/负例测试） | 4/4 通过；合计 17/17 项检查 |
-| 已记录迭代 | 9 轮，最新：iter-09 README 调整：AI 安装置顶 |
+| 已记录迭代 | 10 轮，最新：iter-10 README：把 AI 安装口令改成用户口吻「帮我安装项目仓库…」 |
 | 已编码教训 | 8 条失败类 |
 | 常驻 Agent 文本 | 1751 / 4096 字节（AGENTS.md） |
 | 手写规范文章 | 12817 / 20480 字节，单篇最大 2424 / 4096 字节 |
-| 证据快照 | 2026-12-25T07:31:15.975Z · 源摘要 `d0a49aa2b8c98a84…` |
+| 证据快照 | 2026-12-25T07:34:51.921Z · 源摘要 `4451474bd2320893…` |
 
 ## 唯一验证入口
 
@@ -106,14 +106,14 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [agents-table-current](./checks/agents-table-current.check.mjs) | ✅ | 21 条规则的标题与执行者均与 rules.json 一致，且等于生成结果 |
 | [always-on-budget](./checks/always-on-budget.check.mjs) | ✅ | AGENTS.md 1751 / 4096 字节（预算内） |
 | [check-contract](./checks/check-contract.check.mjs) | ✅ | 17 个检查模块均符合契约 |
-| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（d0a49aa2b8c9…，17 个检查=对象 13+元 4，结果 pass） |
+| [evidence-fresh](./checks/evidence-fresh.check.mjs) | ✅ | 证据与源一致（4451474bd232…，17 个检查=对象 13+元 4，结果 pass） |
 | [exceptions-policy](./checks/exceptions-policy.check.mjs) | ✅ | 没有例外（空表）；零例外也被结构校验 |
 | [file-contract](./checks/file-contract.check.mjs) | ✅ | 17 个 *.check.mjs、6 篇连续编号文章、根目录白名单检查通过 |
 | [garden-scope](./checks/garden-scope.check.mjs) | ✅ | 无临时/备份/空文件；手写代码与日志无死标记（规则定义者自身除外） |
 | [generated-current](./checks/generated-current.check.mjs) | ✅ | 3 份生成文档与源数据逐字节一致（AGENTS.md, README.md, ITERATIONS.md） |
-| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 9 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-09 与快照一致 |
+| [iteration-contract](./checks/iteration-contract.check.mjs) | ✅ | 10 轮迭代连续、意图字段完整；决策覆盖每轮；最新 iter-10 与快照一致 |
 | [lessons-policy](./checks/lessons-policy.check.mjs) | ✅ | 8 条失败类；5 条重复类全部编码为检查（5/5） |
-| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 87 个文档链接全部可解析 |
+| [links-resolve](./checks/links-resolve.check.mjs) | ✅ | 89 个文档链接全部可解析 |
 | [negative-tests](./checks/negative-tests.check.mjs) | ✅ | 负例测试 TAP：tests=17，pass=17，fail=0（exit 0） |
 | [prose-scope](./checks/prose-scope.check.mjs) | ✅ | 6 篇手写规范文章共 12817/20480 字节（单篇最大 2424/4096）；3 份生成文档均带生成头 |
 | [provenance](./checks/provenance.check.mjs) | ✅ | 21 条规则均可追溯到 6 篇文章；每篇都有 https 一手来源 |
@@ -134,6 +134,7 @@ npm run render                    # 只从当前证据重新生成三份文档
 | [iter-07](./evidence/iterations/07-remote-raw-bootstrap.json) | 2026-12-25 | 一行命令：从 GitHub Raw 拉取 Node 引导脚本并接入当前项目 | ✅ PASS | 13/13 | 21/21 |
 | [iter-08](./evidence/iterations/08-proxy-raw-bootstrap.json) | 2026-12-25 | GitHub Raw 走 7890 代理：把一行命令真正跑通 | ✅ PASS | 13/13 | 21/21 |
 | [iter-09](./evidence/iterations/09-ai-install-first.json) | 2026-12-25 | README 调整：AI 安装置顶 | ✅ PASS | 13/13 | 21/21 |
+| [iter-10](./evidence/iterations/10-install-request-wording.json) | 2026-12-25 | README：把 AI 安装口令改成用户口吻「帮我安装项目仓库…」 | ✅ PASS | 13/13 | 21/21 |
 
 完整过程见 [ITERATIONS.md](./ITERATIONS.md) 与 `evidence/iterations/`。
 
